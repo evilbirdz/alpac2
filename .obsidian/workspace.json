@@ -183,14 +183,18 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "05c6f8df75e54ac9",
+  "active": "5f1577180970ac0d",
   "lastOpenFiles": [
-    "README.md.tmp.59708.ef41f25b6146",
-    "README.md.tmp.59708.3cd79da34204",
-    "implants/linux/build.sh.tmp.59708.2ff4b3100db9",
-    "implants/linux/build.sh.tmp.59708.695e42e421aa",
-    "README.md.tmp.59708.296f922f55c5",
-    "dashboard/index.html.tmp.59708.4acae7ec9831",
-    "server/main.py.tmp.59708.d63a528abe8b"
+    "README.md.tmp.59708.2238d14279c4",
+    "README.md.tmp.59708.2a701ba002f5",
+    "README.md.tmp.59708.c593207046d4",
+    "README.md.tmp.59708.590a0e11de3a",
+    "README.md.tmp.59708.b6648b548ca0",
+    "README.md.tmp.59708.4ed6713d4575",
+    "README.md.tmp.59708.f9a21aa17f63",
+    "README.md.tmp.59708.099080f8ffd5",
+    "implants/windows/build.sh",
+    "implants/windows/build.sh.tmp.59708.a2af482a9218",
+    "implants/windows/implant.go"
   ]
 }
