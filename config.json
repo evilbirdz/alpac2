@@ -1,0 +1,6 @@
+{
+  "public_ip": "YOUR_SERVER_IP_HERE",
+  "port": 8080,
+  "api_key": "CTF_API_KEY_2024",
+  "admin_password": "CHANGE_THIS_PASSWORD"
+}

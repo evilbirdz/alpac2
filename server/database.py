@@ -39,12 +39,34 @@ def init_db():
             output       TEXT,
             error        TEXT,
             retry_count  INTEGER DEFAULT 0,
+            tab_id       TEXT DEFAULT 'main',
+            cwd          TEXT DEFAULT '',
+            result_cwd   TEXT DEFAULT '',
             FOREIGN KEY (session_id) REFERENCES sessions(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS tab_states (
+            session_id  TEXT NOT NULL,
+            tab_id      TEXT NOT NULL DEFAULT 'main',
+            cwd         TEXT NOT NULL DEFAULT '',
+            PRIMARY KEY (session_id, tab_id)
         );
 
         CREATE INDEX IF NOT EXISTS idx_tasks_session ON tasks(session_id);
         CREATE INDEX IF NOT EXISTS idx_tasks_status  ON tasks(status);
     """)
+
+    # Migrate existing installations
+    for col, definition in [
+        ("tab_id",     "TEXT DEFAULT 'main'"),
+        ("cwd",        "TEXT DEFAULT ''"),
+        ("result_cwd", "TEXT DEFAULT ''"),
+    ]:
+        try:
+            conn.execute(f"ALTER TABLE tasks ADD COLUMN {col} {definition}")
+        except Exception:
+            pass
+
     conn.commit()
     conn.close()
 

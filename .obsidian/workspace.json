@@ -183,18 +183,18 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "5f1577180970ac0d",
+  "active": "05c6f8df75e54ac9",
   "lastOpenFiles": [
-    "README.md.tmp.59708.2238d14279c4",
-    "README.md.tmp.59708.2a701ba002f5",
-    "README.md.tmp.59708.c593207046d4",
-    "README.md.tmp.59708.590a0e11de3a",
-    "README.md.tmp.59708.b6648b548ca0",
-    "README.md.tmp.59708.4ed6713d4575",
-    "README.md.tmp.59708.f9a21aa17f63",
-    "README.md.tmp.59708.099080f8ffd5",
-    "implants/windows/build.sh",
-    "implants/windows/build.sh.tmp.59708.a2af482a9218",
-    "implants/windows/implant.go"
+    "dashboard/index.html.tmp.59708.b5009bb8e620",
+    "dashboard/index.html.tmp.59708.78dd3d7ee76d",
+    "dashboard/index.html.tmp.59708.7696cd9a7b4d",
+    "dashboard/index.html.tmp.59708.c167fdacc048",
+    "dashboard/index.html.tmp.59708.7bfeaa46c51a",
+    "implants/windows/implant.go.tmp.59708.5faf0c1a6241",
+    "implants/windows/implant.go.tmp.59708.3c742060b925",
+    "implants/linux/implant.go.tmp.59708.24494d50185a",
+    "implants/linux/implant.go.tmp.59708.fbdf388ebad6",
+    "server/routes/tasks.py.tmp.59708.521c52372e79",
+    "dashboard/index.html.tmp.59708.75df55a44bb7"
   ]
 }

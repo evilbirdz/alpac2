@@ -2,9 +2,16 @@ from fastapi import APIRouter, HTTPException, Request
 from datetime import datetime, timezone
 import uuid
 
+from typing import Optional
+from pydantic import BaseModel
+
 from ..database import get_db, dict_from_row
 from ..models import RegisterRequest, HeartbeatRequest, CommandRequest
 from ..ws_manager import manager
+
+
+class SetPivotRequest(BaseModel):
+    pivot_id: Optional[str] = None
 
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -108,10 +115,17 @@ async def send_command(session_id: str, req: CommandRequest):
     task_id = str(_uuid.uuid4())
     now = _now()
 
+    # Get current CWD for this tab (so implant can prefix cd)
+    cwd_row = db.execute(
+        "SELECT cwd FROM tab_states WHERE session_id = ? AND tab_id = ?",
+        (session_id, req.tab_id),
+    ).fetchone()
+    cwd = cwd_row["cwd"] if cwd_row else ""
+
     db.execute(
-        """INSERT INTO tasks (id, session_id, command, status, sent_at)
-           VALUES (?, ?, ?, 'pending', ?)""",
-        (task_id, session_id, req.command, now),
+        """INSERT INTO tasks (id, session_id, command, status, sent_at, tab_id, cwd)
+           VALUES (?, ?, ?, 'pending', ?, ?, ?)""",
+        (task_id, session_id, req.command, now, req.tab_id, cwd),
     )
     db.commit()
     t_row = db.execute(
@@ -133,3 +147,36 @@ def get_task_history(session_id: str):
     ).fetchall()
     db.close()
     return [dict_from_row(r) for r in rows]
+
+
+@router.delete("/{session_id}")
+async def delete_session(session_id: str):
+    db = get_db()
+    db.execute("DELETE FROM tasks WHERE session_id = ?", (session_id,))
+    db.execute("DELETE FROM tab_states WHERE session_id = ?", (session_id,))
+    db.execute("DELETE FROM sessions WHERE id = ?", (session_id,))
+    db.commit()
+    db.close()
+    await manager.broadcast("session_deleted", {"session_id": session_id})
+    return {"status": "deleted"}
+
+
+@router.post("/{session_id}/set-pivot")
+async def set_pivot(session_id: str, req: SetPivotRequest):
+    db = get_db()
+    row = db.execute("SELECT status FROM sessions WHERE id = ?", (session_id,)).fetchone()
+    if not row:
+        db.close()
+        raise HTTPException(404, "Session not found")
+    new_status = "pivoted" if req.pivot_id else dict_from_row(row)["status"]
+    db.execute(
+        "UPDATE sessions SET pivot_id = ?, status = ? WHERE id = ?",
+        (req.pivot_id, new_status, session_id),
+    )
+    db.commit()
+    updated = dict_from_row(
+        db.execute("SELECT * FROM sessions WHERE id = ?", (session_id,)).fetchone()
+    )
+    db.close()
+    await manager.broadcast("session_update", updated)
+    return updated

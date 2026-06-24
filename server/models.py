@@ -16,6 +16,7 @@ class HeartbeatRequest(BaseModel):
 
 class CommandRequest(BaseModel):
     command: str
+    tab_id: str = "main"
 
 
 class TaskResultRequest(BaseModel):
@@ -23,3 +24,11 @@ class TaskResultRequest(BaseModel):
     output: Optional[str] = None
     error: Optional[str] = None
     status: str = "completed"
+    new_cwd: Optional[str] = None
+
+
+class BuildRequest(BaseModel):
+    target_os: str        # "linux" | "windows"
+    arch: str             # "amd64" | "arm64" | "386"
+    c2_url: str
+    api_key: str = "CTF_API_KEY_2024"
