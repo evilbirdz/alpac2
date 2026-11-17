@@ -73,7 +73,7 @@ def get_config():
     return {
         "public_ip": cfg.get("public_ip", ""),
         "port":      cfg.get("port", 8080),
-        "api_key":   cfg.get("api_key", "CTF_API_KEY_2024"),
+        "api_key":   cfg.get("api_key", ""),
         "c2_url":    url,
     }
 

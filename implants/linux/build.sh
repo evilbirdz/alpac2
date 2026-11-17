@@ -3,7 +3,7 @@
 # Produce binarios estáticos (CGO_ENABLED=0) sin dependencias en el target.
 #
 # USO:
-#   C2_URL=http://<TU_IP_PUBLICA>:8080 bash build.sh
+#   C2_URL=http://<TU_IP_PUBLICA>:8080 C2_KEY="$C2_KEY" bash build.sh
 #   C2_URL=http://<TU_IP_PUBLICA>:8080 C2_KEY=mi_clave bash build.sh
 #
 # La IP y la key quedan bakeadas dentro del binario.
@@ -13,7 +13,8 @@ set -e
 cd "$(dirname "$0")"
 
 URL="${C2_URL:-http://127.0.0.1:8080}"
-KEY="${C2_KEY:-CTF_API_KEY_2024}"
+: "${C2_KEY:?Set C2_KEY to your private API key before building}"
+KEY="$C2_KEY"
 DIST="../../dist"
 LDFLAGS="-s -w -X main.C2URL=${URL} -X main.APIKey=${KEY}"
 

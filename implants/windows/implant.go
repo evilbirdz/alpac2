@@ -2,7 +2,7 @@ package main
 
 // Build desde Ubuntu (cross-compile):
 //   CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build \
-//     -ldflags="-s -w -H windowsgui -X main.C2URL=http://IP:8080 -X main.APIKey=CTF_API_KEY_2024" \
+//     -ldflags="-s -w -H windowsgui -X main.C2URL=http://IP:8080 -X main.APIKey=YOUR_API_KEY" \
 //     -o implant.exe .
 
 import (
@@ -26,7 +26,7 @@ import (
 // Overridable at compile time via -ldflags "-X main.C2URL=... -X main.APIKey=..."
 var (
 	C2URL  = "http://127.0.0.1:8080"
-	APIKey = "CTF_API_KEY_2024"
+	APIKey = ""
 )
 
 const (

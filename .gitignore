@@ -1,0 +1,51 @@
+# Private runtime configuration
+/config.json
+.env
+.env.*
+!.env.example
+/secrets/
+/credentials/
+
+# Editor, desktop and agent state
+.obsidian/
+.vscode/
+.idea/
+.claude/
+.codex/
+.opencode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+*.tmp
+*.tmp.*
+*.bak
+
+# Private keys, certificates and remote access profiles
+.ssh/
+id_rsa*
+id_ed25519*
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+*.ovpn
+*.rdp
+
+# Runtime data, logs and compiled artifacts
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.log
+/dist/
+/tools/
+__pycache__/
+*.py[cod]
+/venv/
+/.venv/

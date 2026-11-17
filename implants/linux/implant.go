@@ -2,7 +2,7 @@ package main
 
 // Build (bake URL+key at compile time):
 //   CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
-//     -ldflags="-s -w -X main.C2URL=http://10.0.0.1:8080 -X main.APIKey=CTF_API_KEY_2024" \
+//     -ldflags="-s -w -X main.C2URL=http://10.0.0.1:8080 -X main.APIKey=YOUR_API_KEY" \
 //     -o implant_linux_amd64 .
 
 import (
@@ -27,7 +27,7 @@ import (
 // Overridable at compile time via -ldflags "-X main.C2URL=... -X main.APIKey=..."
 var (
 	C2URL  = "http://127.0.0.1:8080"
-	APIKey = "CTF_API_KEY_2024"
+	APIKey = ""
 )
 
 const (

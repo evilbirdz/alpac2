@@ -376,7 +376,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); font-si
 
     <div class="build-field" style="margin-bottom:14px">
       <label>API Key</label>
-      <input id="b-key" type="text" value="CTF_API_KEY_2024">
+      <input id="b-key" type="text" value="">
     </div>
 
     <!-- Result -->
@@ -1367,7 +1367,7 @@ async function loadServerConfig() {
       _adminPassword = '';
       showAuthGate('Contraseña incorrecta');
     } else {
-      _serverConfig = { public_ip: location.hostname, port: location.port || 8080, api_key: 'CTF_API_KEY_2024', c2_url: '' };
+      _serverConfig = { public_ip: location.hostname, port: location.port || 8080, api_key: '', c2_url: '' };
     }
   }
 }
@@ -1414,7 +1414,7 @@ async function openBuildModal() {
   if (!_serverConfig) await loadServerConfig();
   const defaultUrl = _serverConfig.c2_url || `http://${location.hostname}:${location.port || 8080}`;
   document.getElementById('b-url').value  = defaultUrl;
-  document.getElementById('b-key').value  = _serverConfig.api_key || 'CTF_API_KEY_2024';
+  document.getElementById('b-key').value  = _serverConfig.api_key || '';
 
   updateArchOptions();
   await loadExistingBuilds();

@@ -5,8 +5,8 @@ _CONFIG_PATH = Path(__file__).parent.parent / "config.json"
 _DEFAULTS = {
     "public_ip": "",
     "port": 8080,
-    "api_key": "CTF_API_KEY_2024",
-    "admin_password": "CHANGE_THIS_PASSWORD",
+    "api_key": "",
+    "admin_password": "",
 }
 
 

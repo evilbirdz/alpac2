@@ -31,4 +31,4 @@ class BuildRequest(BaseModel):
     target_os: str        # "linux" | "windows"
     arch: str             # "amd64" | "arm64" | "386"
     c2_url: str
-    api_key: str = "CTF_API_KEY_2024"
+    api_key: str
